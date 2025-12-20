@@ -1,0 +1,145 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// المنتجات
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  category    String
+  badge       String?
+  rating      Float    @default(5)
+  reviews     Int      @default(0)
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems OrderItem[]
+}
+
+// الطلبات
+model Order {
+  id            String      @id @default(cuid())
+  customerName  String
+  customerEmail String
+  customerPhone String
+  total         Float
+  status        String      @default("جديد")
+  notes         String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  items    OrderItem[]
+  customer Customer?   @relation(fields: [customerId], references: [id])
+  customerId Int?
+}
+
+// عناصر الطلب
+model OrderItem {
+  id          Int     @id @default(autoincrement())
+  productId   Int
+  productName String
+  quantity    Int
+  price       Float
+  
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId String
+  product Product @relation(fields: [productId], references: [id])
+}
+
+// العملاء
+model Customer {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String   @unique
+  phone       String
+  ordersCount Int      @default(0)
+  totalSpent  Float    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orders Order[]
+}
+
+// الرسائل
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  replied   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// طلبات الوكالة
+model AgentRequest {
+  id           Int      @id @default(autoincrement())
+  email        String
+  region       String   // 'inside' or 'outside'
+  fullName     String
+  phone        String
+  
+  // حقول داخل العراق
+  governorate  String?
+  district     String?
+  
+  // حقول خارج العراق
+  country      String?
+  companyName  String?
+  
+  address      String
+  cvFileName   String?
+  notes        String?
+  
+  status       String   @default("جديد") // جديد، قيد المراجعة، مقبول، مرفوض
+  read         Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// سجل الزيارات
+model Visit {
+  id        Int      @id @default(autoincrement())
+  page      String
+  pageName  String
+  referrer  String
+  userAgent String
+  device    String   // desktop, mobile, tablet
+  browser   String
+  os        String
+  country   String
+  city      String
+  ip        String
+  sessionId String
+  duration  Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+// إعدادات الموقع
+model SiteSetting {
+  id              Int    @id @default(1)
+  siteName        String @default("NineSoft")
+  siteDescription String @default("الشريك التقني المتكامل لتجار التجزئة في العراق")
+  email           String @default("info@nine-soft.com")
+  phone           String @default("+964 770 000 0000")
+  whatsapp        String @default("+964 770 000 0000")
+  address         String @default("العراق - بغداد")
+  facebook        String @default("https://facebook.com/ninesoft")
+  instagram       String @default("https://instagram.com/ninesoft")
+  twitter         String @default("https://twitter.com/ninesoft")
+  telegram        String @default("https://t.me/ninesoft")
+}
