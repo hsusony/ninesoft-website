@@ -3,28 +3,30 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { FaTrash, FaMinus, FaPlus, FaShoppingBag, FaArrowRight, FaLock, FaCreditCard, FaTruck, FaShieldAlt, FaTag } from 'react-icons/fa'
+import { FaTrash, FaMinus, FaPlus, FaShoppingBag, FaArrowRight, FaArrowLeft, FaLock, FaCreditCard, FaTruck, FaShieldAlt, FaTag } from 'react-icons/fa'
 import { HiSparkles, HiShoppingCart } from 'react-icons/hi'
+import { useLanguage } from '@/lib/LanguageContext'
 
 // Mock Cart Data
 const initialCartItems = [
   {
     id: 1,
-    name: 'نظام إدارة المتاجر الإلكترونية',
+    name: 'E-commerce Management System',
     price: 2500,
     quantity: 1,
-    category: 'أنظمة متكاملة',
+    category: 'Integrated Systems',
   },
   {
     id: 2,
-    name: 'قالب موقع شركات احترافي',
+    name: 'Professional Company Website Template',
     price: 450,
     quantity: 2,
-    category: 'قوالب مواقع',
+    category: 'Website Templates',
   },
 ]
 
 export default function CartPage() {
+  const { t, dir } = useLanguage()
   const [cartItems, setCartItems] = useState(initialCartItems)
   const [couponCode, setCouponCode] = useState('')
   const [discount, setDiscount] = useState(0)
@@ -51,7 +53,7 @@ export default function CartPage() {
   const total = subtotal - discountAmount
 
   return (
-    <main className="pt-24 pb-16 min-h-screen relative">
+    <main className="pt-24 pb-16 min-h-screen relative" dir={dir}>
       <div className="absolute inset-0 mesh-gradient opacity-30"></div>
       
       <div className="container mx-auto px-4 relative z-10">
@@ -63,11 +65,11 @@ export default function CartPage() {
         >
           <span className="section-badge">
             <HiShoppingCart className="text-sm" />
-            سلة التسوق
+            {t.cart.title}
           </span>
-          <h1 className="text-4xl font-bold text-secondary-800 mb-3">سلة المشتريات</h1>
+          <h1 className="text-4xl font-bold text-secondary-800 mb-3">{t.cart.subtitle}</h1>
           <p className="text-lg text-secondary-500">
-            {cartItems.length} منتج في سلة المشتريات
+            {cartItems.length} {t.cart.itemsInCart}
           </p>
         </motion.div>
 
@@ -118,13 +120,13 @@ export default function CartPage() {
                         </div>
 
                         {/* Price */}
-                        <div className="text-left">
+                        <div className={dir === 'rtl' ? 'text-left' : 'text-right'}>
                           <div className="text-2xl font-bold text-primary-500">
-                            {(item.price * item.quantity).toLocaleString()} ر.س
+                            ${(item.price * item.quantity).toLocaleString()}
                           </div>
                           {item.quantity > 1 && (
                             <div className="text-sm text-secondary-400">
-                              {item.price.toLocaleString()} × {item.quantity}
+                              ${item.price.toLocaleString()} × {item.quantity}
                             </div>
                           )}
                         </div>
@@ -135,6 +137,7 @@ export default function CartPage() {
                     <button
                       onClick={() => removeItem(item.id)}
                       className="w-12 h-12 flex items-center justify-center text-red-500 hover:bg-red-50 rounded-2xl transition-colors self-start"
+                      title={t.cart.remove}
                     >
                       <FaTrash />
                     </button>
@@ -147,8 +150,12 @@ export default function CartPage() {
                 href="/store"
                 className="inline-flex items-center gap-3 text-primary-500 hover:text-primary-600 font-semibold text-lg group"
               >
-                <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
-                متابعة التسوق
+                {dir === 'rtl' ? (
+                  <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+                ) : (
+                  <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
+                )}
+                {t.cart.continueShopping}
               </Link>
             </div>
 
@@ -160,68 +167,68 @@ export default function CartPage() {
                 transition={{ delay: 0.2 }}
                 className="bg-white rounded-[2rem] p-8 shadow-xl shadow-gray-200/50 border border-gray-100 sticky top-28"
               >
-                <h2 className="text-2xl font-bold text-secondary-800 mb-8">ملخص الطلب</h2>
+                <h2 className="text-2xl font-bold text-secondary-800 mb-8">{t.cart.orderSummary}</h2>
 
                 {/* Coupon */}
                 <div className="mb-8">
-                  <label className="text-sm text-secondary-600 font-semibold mb-3 block">كود الخصم</label>
+                  <label className="text-sm text-secondary-600 font-semibold mb-3 block">{t.cart.couponCode}</label>
                   <div className="flex gap-3">
                     <input
                       type="text"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
-                      placeholder="أدخل الكود"
+                      placeholder={t.cart.promoCode}
                       className="input-field flex-1"
                     />
                     <button
                       onClick={applyCoupon}
                       className="px-5 py-3 bg-primary-100 text-primary-600 font-semibold rounded-xl hover:bg-primary-200 transition-colors"
                     >
-                      تطبيق
+                      {t.cart.applyCoupon}
                     </button>
                   </div>
                   {discount > 0 && (
-                    <p className="text-green-500 text-sm mt-3 font-medium">✓ تم تطبيق خصم {discount}%</p>
+                    <p className="text-green-500 text-sm mt-3 font-medium">✓ {t.cart.discount} {discount}%</p>
                   )}
                 </div>
 
                 {/* Summary */}
                 <div className="space-y-4 border-t border-gray-100 pt-6 mb-8">
                   <div className="flex justify-between text-secondary-600 text-lg">
-                    <span>المجموع الفرعي</span>
-                    <span>{subtotal.toLocaleString()} ر.س</span>
+                    <span>{t.cart.subtotal}</span>
+                    <span>${subtotal.toLocaleString()}</span>
                   </div>
                   {discount > 0 && (
                     <div className="flex justify-between text-green-500 text-lg">
-                      <span>الخصم ({discount}%)</span>
-                      <span>-{discountAmount.toLocaleString()} ر.س</span>
+                      <span>{t.cart.discount} ({discount}%)</span>
+                      <span>-${discountAmount.toLocaleString()}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-xl font-bold text-secondary-800 border-t border-gray-100 pt-4">
-                    <span>الإجمالي</span>
-                    <span className="text-primary-500 text-2xl">{total.toLocaleString()} ر.س</span>
+                    <span>{t.cart.finalTotal}</span>
+                    <span className="text-primary-500 text-2xl">${total.toLocaleString()}</span>
                   </div>
                 </div>
 
                 {/* Checkout Button */}
                 <button className="w-full btn-primary flex items-center justify-center gap-3 mb-6 text-lg">
                   <FaLock />
-                  إتمام الشراء الآمن
+                  {t.cart.checkout}
                 </button>
 
                 {/* Trust Badges */}
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="p-4 bg-gray-50 rounded-2xl">
                     <FaCreditCard className="text-xl text-primary-500 mx-auto mb-2" />
-                    <span className="text-xs text-secondary-500 font-medium">دفع آمن</span>
+                    <span className="text-xs text-secondary-500 font-medium">{t.store.securePayment}</span>
                   </div>
                   <div className="p-4 bg-gray-50 rounded-2xl">
                     <FaTruck className="text-xl text-primary-500 mx-auto mb-2" />
-                    <span className="text-xs text-secondary-500 font-medium">تسليم فوري</span>
+                    <span className="text-xs text-secondary-500 font-medium">{t.store.freeDelivery}</span>
                   </div>
                   <div className="p-4 bg-gray-50 rounded-2xl">
                     <FaShieldAlt className="text-xl text-primary-500 mx-auto mb-2" />
-                    <span className="text-xs text-secondary-500 font-medium">ضمان</span>
+                    <span className="text-xs text-secondary-500 font-medium">{t.store.guarantee}</span>
                   </div>
                 </div>
               </motion.div>
@@ -237,11 +244,11 @@ export default function CartPage() {
             <div className="w-28 h-28 bg-gradient-to-br from-primary-100 to-primary-200 rounded-3xl flex items-center justify-center mx-auto mb-8">
               <FaShoppingBag className="text-5xl text-primary-500" />
             </div>
-            <h2 className="text-3xl font-bold text-secondary-800 mb-4">سلة المشتريات فارغة</h2>
-            <p className="text-lg text-secondary-500 mb-10">لم تقم بإضافة أي منتجات بعد</p>
+            <h2 className="text-3xl font-bold text-secondary-800 mb-4">{t.cart.empty}</h2>
+            <p className="text-lg text-secondary-500 mb-10">{t.cart.emptyDesc}</p>
             <Link href="/store" className="btn-primary inline-flex items-center gap-3 text-lg">
-              <FaArrowRight />
-              تصفح المنتجات
+              {dir === 'rtl' ? <FaArrowRight /> : <FaArrowLeft />}
+              {t.cart.continueShopping}
             </Link>
           </motion.div>
         )}

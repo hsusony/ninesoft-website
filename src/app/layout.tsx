@@ -4,6 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import AdminLoginButton from '@/components/AdminLoginButton'
 import VisitorTracker from '@/components/VisitorTracker'
+import { LanguageProvider } from '@/lib/LanguageContext'
 
 export const metadata: Metadata = {
   title: 'NineSoft - شركة برمجيات متخصصة | حلول تقنية مبتكرة',
@@ -17,13 +18,15 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body className="font-arabic">
-        <VisitorTracker />
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <AdminLoginButton />
+        <LanguageProvider>
+          <VisitorTracker />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <AdminLoginButton />
+        </LanguageProvider>
       </body>
     </html>
   )

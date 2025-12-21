@@ -11,27 +11,28 @@ import {
 } from 'react-icons/fa'
 import { HiSparkles, HiLightningBolt, HiShieldCheck, HiCube } from 'react-icons/hi'
 import { adminStore, Product } from '@/lib/adminStore'
+import { useLanguage } from '@/lib/LanguageContext'
 
-// أيقونات الفئات
-const categoryIcons: { [key: string]: any } = {
-  'الكل': HiCube,
-  'أنظمة متكاملة': FaDesktop,
-  'تطبيقات جوال': FaMobileAlt,
-  'مواقع إلكترونية': FaCloud,
-  'برامج سطح المكتب': FaDatabase,
-  'أنظمة ERP': FaCogs,
-  'تحليلات': FaChartLine,
+// Category icons mapping by key
+const categoryIconsMap: { [key: string]: any } = {
+  'all': HiCube,
+  'integratedSystems': FaDesktop,
+  'mobileApps': FaMobileAlt,
+  'websites': FaCloud,
+  'desktopSoftware': FaDatabase,
+  'erpSystems': FaCogs,
+  'analytics': FaChartLine,
 }
 
-// ألوان الفئات
-const categoryColors: { [key: string]: string } = {
-  'الكل': 'from-gray-500 to-gray-600',
-  'أنظمة متكاملة': 'from-blue-500 to-blue-600',
-  'تطبيقات جوال': 'from-green-500 to-green-600',
-  'مواقع إلكترونية': 'from-purple-500 to-purple-600',
-  'برامج سطح المكتب': 'from-orange-500 to-orange-600',
-  'أنظمة ERP': 'from-red-500 to-red-600',
-  'تحليلات': 'from-cyan-500 to-cyan-600',
+// Category colors mapping by key
+const categoryColorsMap: { [key: string]: string } = {
+  'all': 'from-gray-500 to-gray-600',
+  'integratedSystems': 'from-blue-500 to-blue-600',
+  'mobileApps': 'from-green-500 to-green-600',
+  'websites': 'from-purple-500 to-purple-600',
+  'desktopSoftware': 'from-orange-500 to-orange-600',
+  'erpSystems': 'from-red-500 to-red-600',
+  'analytics': 'from-cyan-500 to-cyan-600',
 }
 
 // مكون النافذة المنبثقة للعرض السريع
@@ -630,14 +631,15 @@ const ProductCard = ({
   )
 }
 
-// الصفحة الرئيسية للمتجر
+// Main Store Page
 export default function StorePage() {
+  const { t, dir } = useLanguage()
   const [products, setProducts] = useState<Product[]>([])
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([])
-  const [categories, setCategories] = useState<string[]>(['الكل'])
-  const [selectedCategory, setSelectedCategory] = useState('الكل')
+  const [categories, setCategories] = useState<string[]>([t.store.all])
+  const [selectedCategory, setSelectedCategory] = useState(t.store.all)
   const [searchQuery, setSearchQuery] = useState('')
-  const [sortBy, setSortBy] = useState('الأحدث')
+  const [sortBy, setSortBy] = useState(t.store.newest)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null)
   const [orderProduct, setOrderProduct] = useState<Product | null>(null)
@@ -647,19 +649,19 @@ export default function StorePage() {
     setProducts(allProducts)
     setFilteredProducts(allProducts)
     
-    const cats = ['الكل', ...Array.from(new Set(allProducts.map(p => p.category)))]
+    const cats = [t.store.all, ...Array.from(new Set(allProducts.map(p => p.category)))]
     setCategories(cats)
-  }, [])
+  }, [t.store.all])
 
   useEffect(() => {
     let result = [...products]
     
-    // تصفية حسب الفئة
-    if (selectedCategory !== 'الكل') {
+    // Filter by category
+    if (selectedCategory !== t.store.all) {
       result = result.filter(p => p.category === selectedCategory)
     }
     
-    // تصفية حسب البحث
+    // Filter by search
     if (searchQuery) {
       result = result.filter(p => 
         p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -667,29 +669,23 @@ export default function StorePage() {
       )
     }
     
-    // الترتيب
+    // Sort
     switch (sortBy) {
-      case 'السعر: من الأقل':
+      case t.store.priceLowHigh:
         result.sort((a, b) => a.price - b.price)
         break
-      case 'السعر: من الأعلى':
+      case t.store.priceHighLow:
         result.sort((a, b) => b.price - a.price)
-        break
-      case 'التقييم':
-        result.sort((a, b) => b.rating - a.rating)
-        break
-      case 'الأكثر مبيعاً':
-        result.sort((a, b) => b.reviews - a.reviews)
         break
       default:
         result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     }
     
     setFilteredProducts(result)
-  }, [products, selectedCategory, searchQuery, sortBy])
+  }, [products, selectedCategory, searchQuery, sortBy, t.store])
 
   return (
-    <main className="min-h-screen bg-secondary-900">
+    <main className="min-h-screen bg-secondary-900" dir={dir}>
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-secondary-900 via-secondary-800 to-secondary-900">
         {/* Background */}
@@ -711,15 +707,15 @@ export default function StorePage() {
               className="inline-flex items-center gap-3 px-5 py-2.5 bg-gradient-to-r from-primary-500/20 to-primary-600/20 border border-primary-500/30 text-primary-400 rounded-full text-sm font-medium mb-8 backdrop-blur-sm"
             >
               <HiSparkles className="text-lg animate-pulse" />
-              <span>متجر البرامج والحلول التقنية</span>
+              <span>{t.store.title}</span>
             </motion.div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              اكتشف <span className="gradient-text">منتجاتنا</span> المميزة
+              {t.store.subtitle}
             </h1>
             
             <p className="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-              برامج وأنظمة محاسبية احترافية مصممة خصيصاً لتلبية احتياجات أعمالك
+              {t.store.subtitle}
             </p>
 
             {/* Search Bar */}
@@ -727,12 +723,12 @@ export default function StorePage() {
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="ابحث عن منتج..."
+                  placeholder={t.store.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl py-5 px-6 pr-14 text-white placeholder-gray-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all text-lg"
                 />
-                <FaSearch className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-500 text-xl" />
+                <FaSearch className={`absolute ${dir === 'rtl' ? 'right-5' : 'left-5'} top-1/2 -translate-y-1/2 text-gray-500 text-xl`} />
               </div>
             </div>
           </motion.div>
@@ -744,10 +740,10 @@ export default function StorePage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { icon: HiShieldCheck, title: 'ضمان الجودة', desc: 'منتجات موثوقة 100%' },
-              { icon: FaHeadset, title: 'دعم فني 24/7', desc: 'فريق متخصص لخدمتك' },
-              { icon: FaCreditCard, title: 'دفع آمن', desc: 'طرق دفع متعددة' },
-              { icon: FaTruck, title: 'تفعيل فوري', desc: 'استلم منتجك مباشرة' },
+              { icon: HiShieldCheck, title: t.store.guarantee },
+              { icon: FaHeadset, title: t.store.support247 },
+              { icon: FaCreditCard, title: t.store.securePayment },
+              { icon: FaTruck, title: t.store.freeDelivery },
             ].map((feature, index) => (
               <motion.div
                 key={index}
@@ -762,7 +758,6 @@ export default function StorePage() {
                 </div>
                 <div>
                   <h4 className="font-bold text-white text-sm">{feature.title}</h4>
-                  <p className="text-xs text-gray-400">{feature.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -782,7 +777,6 @@ export default function StorePage() {
           >
             <div className="flex flex-wrap items-center justify-center gap-3">
               {categories.map((category, index) => {
-                const Icon = categoryIcons[category] || HiCube
                 const isActive = selectedCategory === category
                 
                 return (
@@ -798,11 +792,10 @@ export default function StorePage() {
                         : 'bg-secondary-800 text-gray-400 hover:bg-secondary-700 hover:text-white border border-secondary-700'
                     }`}
                   >
-                    <Icon className="text-lg" />
                     <span>{category}</span>
-                    {isActive && products.filter(p => category === 'الكل' || p.category === category).length > 0 && (
+                    {isActive && products.filter(p => category === t.store.all || p.category === category).length > 0 && (
                       <span className="bg-white/20 px-2 py-0.5 rounded-full text-xs">
-                        {category === 'الكل' ? products.length : products.filter(p => p.category === category).length}
+                        {category === t.store.all ? products.length : products.filter(p => p.category === category).length}
                       </span>
                     )}
                   </motion.button>
@@ -815,7 +808,7 @@ export default function StorePage() {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div className="flex items-center gap-4">
               <span className="text-gray-400">
-                {filteredProducts.length} منتج
+                {filteredProducts.length} {t.cart.product}
               </span>
             </div>
             
@@ -827,13 +820,11 @@ export default function StorePage() {
                   onChange={(e) => setSortBy(e.target.value)}
                   className="appearance-none bg-secondary-800 border border-secondary-700 rounded-xl px-4 py-2.5 pr-10 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all cursor-pointer"
                 >
-                  <option value="الأحدث">الأحدث</option>
-                  <option value="السعر: من الأقل">السعر: من الأقل</option>
-                  <option value="السعر: من الأعلى">السعر: من الأعلى</option>
-                  <option value="التقييم">التقييم</option>
-                  <option value="الأكثر مبيعاً">الأكثر مبيعاً</option>
+                  <option value={t.store.newest}>{t.store.newest}</option>
+                  <option value={t.store.priceLowHigh}>{t.store.priceLowHigh}</option>
+                  <option value={t.store.priceHighLow}>{t.store.priceHighLow}</option>
                 </select>
-                <FaFilter className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
+                <FaFilter className={`absolute ${dir === 'rtl' ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none`} />
               </div>
               
               {/* View Toggle */}
@@ -843,6 +834,7 @@ export default function StorePage() {
                   className={`p-2.5 rounded-lg transition-all ${
                     viewMode === 'grid' ? 'bg-primary-500 text-white' : 'text-gray-400 hover:text-white'
                   }`}
+                  title={t.store.gridView}
                 >
                   <FaTh />
                 </button>
@@ -851,6 +843,7 @@ export default function StorePage() {
                   className={`p-2.5 rounded-lg transition-all ${
                     viewMode === 'list' ? 'bg-primary-500 text-white' : 'text-gray-400 hover:text-white'
                   }`}
+                  title={t.store.listView}
                 >
                   <FaList />
                 </button>
@@ -870,8 +863,7 @@ export default function StorePage() {
                 <div className="w-20 h-20 bg-secondary-800 rounded-full flex items-center justify-center mx-auto mb-6">
                   <FaSearch className="text-3xl text-gray-500" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">لا توجد منتجات</h3>
-                <p className="text-gray-400">جرب تغيير معايير البحث أو الفئة</p>
+                <h3 className="text-xl font-bold text-white mb-2">{t.store.noProducts}</h3>
               </motion.div>
             ) : (
               <motion.div

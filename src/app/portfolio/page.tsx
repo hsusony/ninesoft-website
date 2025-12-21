@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { FaExternalLinkAlt, FaGithub, FaTimes, FaArrowLeft, FaClock, FaUser, FaCode } from 'react-icons/fa'
 import { HiSparkles, HiCollection } from 'react-icons/hi'
+import { useLanguage } from '@/lib/LanguageContext'
 
 const projects = [
   {
@@ -97,15 +98,18 @@ const projects = [
   },
 ]
 
-const categories = ['الكل', 'مواقع إلكترونية', 'أنظمة متكاملة', 'تطبيقات جوال']
-
 export default function PortfolioPage() {
-  const [selectedCategory, setSelectedCategory] = useState('الكل')
+  const { t } = useLanguage()
+  const categories = [t.portfolio.all, t.portfolio.websitesCategory, t.portfolio.systemsCategory, t.portfolio.mobileApps]
+  const [selectedCategory, setSelectedCategory] = useState(t.portfolio.all)
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null)
 
-  const filteredProjects = selectedCategory === 'الكل'
+  const filteredProjects = selectedCategory === t.portfolio.all
     ? projects
-    : projects.filter(p => p.category === selectedCategory)
+    : projects.filter(p => p.category === selectedCategory || 
+        (selectedCategory === t.portfolio.websitesCategory && p.category === 'مواقع إلكترونية') ||
+        (selectedCategory === t.portfolio.systemsCategory && p.category === 'أنظمة متكاملة') ||
+        (selectedCategory === t.portfolio.mobileApps && p.category === 'تطبيقات جوال'))
 
   return (
     <main className="pt-24">
@@ -129,28 +133,28 @@ export default function PortfolioPage() {
           >
             <span className="section-badge-dark">
               <HiCollection className="text-lg" />
-              أعمالنا
+              {t.portfolio.title}
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8">
-              مشاريع <span className="gradient-text text-glow">ناجحة</span>
+              {t.portfolio.subtitle} <span className="gradient-text text-glow"></span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-400 leading-relaxed">
-              استعرض مجموعة من أبرز المشاريع التي أنجزناها لعملائنا في مختلف القطاعات
+              {t.portfolio.heroDesc}
             </p>
             
             {/* Stats */}
             <div className="flex flex-wrap justify-center gap-8 mt-12">
               <div className="text-center">
                 <div className="text-4xl font-bold text-primary-400">+500</div>
-                <div className="text-gray-400">مشروع منجز</div>
+                <div className="text-gray-400">{t.portfolio.completedProjects}</div>
               </div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-primary-400">+200</div>
-                <div className="text-gray-400">عميل راضي</div>
+                <div className="text-gray-400">{t.portfolio.happyClients}</div>
               </div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-primary-400">+15</div>
-                <div className="text-gray-400">سنة خبرة</div>
+                <div className="text-gray-400">{t.about.yearsExperience}</div>
               </div>
             </div>
           </motion.div>
@@ -204,7 +208,7 @@ export default function PortfolioPage() {
                     </div>
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
                       <div className="bg-white rounded-2xl px-6 py-3 font-semibold text-secondary-800 transform scale-90 group-hover:scale-100 transition-transform">
-                        عرض التفاصيل
+                        {t.portfolio.viewProject}
                       </div>
                     </div>
                     
@@ -277,14 +281,14 @@ export default function PortfolioPage() {
                   <div className="p-6 bg-gray-50 rounded-2xl">
                     <div className="flex items-center gap-3 mb-2">
                       <FaUser className="text-primary-500" />
-                      <span className="text-sm text-secondary-500">العميل</span>
+                      <span className="text-sm text-secondary-500">{t.portfolio.client}</span>
                     </div>
                     <p className="font-bold text-lg text-secondary-800">{selectedProject.client}</p>
                   </div>
                   <div className="p-6 bg-gray-50 rounded-2xl">
                     <div className="flex items-center gap-3 mb-2">
                       <FaClock className="text-primary-500" />
-                      <span className="text-sm text-secondary-500">المدة</span>
+                      <span className="text-sm text-secondary-500">{t.portfolio.duration}</span>
                     </div>
                     <p className="font-bold text-lg text-secondary-800">{selectedProject.duration}</p>
                   </div>
@@ -293,7 +297,7 @@ export default function PortfolioPage() {
                 <div className="mb-8">
                   <div className="flex items-center gap-3 mb-4">
                     <FaCode className="text-primary-500" />
-                    <span className="text-secondary-500">التقنيات المستخدمة</span>
+                    <span className="text-secondary-500">{t.portfolio.technologies}</span>
                   </div>
                   <div className="flex flex-wrap gap-3">
                     {selectedProject.technologies.map((tech, i) => (
@@ -312,13 +316,13 @@ export default function PortfolioPage() {
                     className="btn-primary flex-1 flex items-center justify-center gap-3"
                   >
                     <FaExternalLinkAlt />
-                    زيارة المشروع
+                    {t.portfolio.visitSite}
                   </a>
                   <Link
                     href="/contact"
                     className="flex-1 bg-secondary-100 text-secondary-800 font-semibold py-4 px-6 rounded-xl hover:bg-secondary-200 transition-colors flex items-center justify-center gap-2"
                   >
-                    مشروع مشابه
+                    {t.nav.contact}
                   </Link>
                 </div>
               </div>
@@ -348,15 +352,15 @@ export default function PortfolioPage() {
             <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mx-auto mb-8 backdrop-blur-sm">
               <HiSparkles className="text-4xl text-white" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">هل لديك مشروع في ذهنك؟</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{t.nav.startProject}</h2>
             <p className="text-xl text-white/90 max-w-2xl mx-auto mb-10">
-              دعنا نحول فكرتك إلى واقع. تواصل معنا اليوم لمناقشة مشروعك
+              {t.contact.heroDesc}
             </p>
             <Link 
               href="/contact" 
               className="inline-flex items-center gap-3 bg-white text-primary-600 font-bold py-4 px-10 rounded-2xl hover:bg-gray-100 transition-all duration-300 shadow-2xl text-lg group"
             >
-              ابدأ مشروعك الآن
+              {t.common.getStarted}
               <FaArrowLeft className="group-hover:-translate-x-2 transition-transform" />
             </Link>
           </motion.div>

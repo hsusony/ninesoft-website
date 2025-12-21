@@ -1,4 +1,4 @@
-// نظام إدارة البيانات - Admin Store
+// Admin Store - Data Management System
 
 export interface Product {
   id: number
@@ -19,7 +19,7 @@ export interface Order {
   customerPhone: string
   products: { productId: number; productName: string; quantity: number; price: number }[]
   total: number
-  status: 'جديد' | 'قيد التنفيذ' | 'مكتمل' | 'ملغي'
+  status: 'new' | 'processing' | 'completed' | 'cancelled'
   createdAt: string
   notes?: string
 }
@@ -76,37 +76,37 @@ export interface SiteSettings {
   telegram: string
 }
 
-// البيانات الافتراضية
+// Default Data
 const defaultProducts: Product[] = [
   {
     id: 1,
-    name: 'نظام حساباتي ERP',
-    description: 'نظام محاسبي متكامل لإدارة الحسابات والمخزون والمبيعات',
+    name: 'Hesabati ERP System',
+    description: 'Integrated accounting system for managing accounts, inventory, and sales',
     price: 2500000,
-    category: 'أنظمة متكاملة',
-    badge: 'الأكثر مبيعاً',
+    category: 'Integrated Systems',
+    badge: 'Best Seller',
     rating: 4.9,
     reviews: 156,
     createdAt: new Date().toISOString()
   },
   {
     id: 2,
-    name: 'تطبيق المندوبين',
-    description: 'تطبيق متكامل لإدارة المندوبين والطلبات الخارجية',
+    name: 'Delegates App',
+    description: 'Integrated application for managing delegates and external orders',
     price: 1800000,
-    category: 'تطبيقات جوال',
-    badge: 'جديد',
+    category: 'Mobile Apps',
+    badge: 'New',
     rating: 4.8,
     reviews: 89,
     createdAt: new Date().toISOString()
   },
   {
     id: 3,
-    name: 'برنامج المطاعم والكافيهات',
-    description: 'نظام نقاط بيع متخصص للمطاعم والكافيهات',
+    name: 'Restaurant & Cafe System',
+    description: 'Specialized POS system for restaurants and cafes',
     price: 3200000,
-    category: 'أنظمة متكاملة',
-    badge: 'شائع',
+    category: 'Integrated Systems',
+    badge: 'Popular',
     rating: 4.9,
     reviews: 234,
     createdAt: new Date().toISOString()
@@ -115,18 +115,18 @@ const defaultProducts: Product[] = [
 
 const defaultSettings: SiteSettings = {
   siteName: 'NineSoft',
-  siteDescription: 'الشريك التقني المتكامل لتجار التجزئة في العراق',
+  siteDescription: 'The Complete Tech Partner for Retail Merchants in Iraq',
   email: 'info@nine-soft.com',
   phone: '+964 770 000 0000',
   whatsapp: '+964 770 000 0000',
-  address: 'العراق - بغداد',
+  address: 'Iraq - Baghdad',
   facebook: 'https://facebook.com/ninesoft',
   instagram: 'https://instagram.com/ninesoft',
   twitter: 'https://twitter.com/ninesoft',
   telegram: 'https://t.me/ninesoft'
 }
 
-// وظائف إدارة البيانات
+// Data Management Functions
 class AdminStore {
   private getItem<T>(key: string, defaultValue: T): T {
     if (typeof window === 'undefined') return defaultValue
@@ -139,7 +139,7 @@ class AdminStore {
     localStorage.setItem(key, JSON.stringify(value))
   }
 
-  // المنتجات
+  // Products
   getProducts(): Product[] {
     return this.getItem<Product[]>('admin_products', defaultProducts)
   }
@@ -173,7 +173,7 @@ class AdminStore {
     return true
   }
 
-  // الطلبات
+  // Orders
   getOrders(): Order[] {
     return this.getItem<Order[]>('admin_orders', [])
   }
@@ -188,7 +188,7 @@ class AdminStore {
     orders.unshift(newOrder)
     this.setItem('admin_orders', orders)
     
-    // تحديث بيانات العميل
+    // Update customer data
     this.updateCustomerFromOrder(newOrder)
     
     return newOrder
@@ -211,7 +211,7 @@ class AdminStore {
     return true
   }
 
-  // العملاء
+  // Customers
   getCustomers(): Customer[] {
     return this.getItem<Customer[]>('admin_customers', [])
   }
@@ -261,7 +261,7 @@ class AdminStore {
     return true
   }
 
-  // الرسائل
+  // Messages
   getMessages(): Message[] {
     return this.getItem<Message[]>('admin_messages', [])
   }
@@ -310,7 +310,7 @@ class AdminStore {
     return this.getMessages().filter(m => !m.read).length
   }
 
-  // الإعدادات
+  // Settings
   getSettings(): SiteSettings {
     return this.getItem<SiteSettings>('admin_settings', defaultSettings)
   }
@@ -322,7 +322,7 @@ class AdminStore {
     return newSettings
   }
 
-  // الإحصائيات
+  // Statistics
   getStats() {
     const orders = this.getOrders()
     const customers = this.getCustomers()
@@ -330,12 +330,12 @@ class AdminStore {
     const products = this.getProducts()
 
     const totalSales = orders
-      .filter(o => o.status === 'مكتمل')
+      .filter(o => o.status === 'completed')
       .reduce((sum, o) => sum + o.total, 0)
 
-    const newOrders = orders.filter(o => o.status === 'جديد').length
-    const pendingOrders = orders.filter(o => o.status === 'قيد التنفيذ').length
-    const completedOrders = orders.filter(o => o.status === 'مكتمل').length
+    const newOrders = orders.filter(o => o.status === 'new').length
+    const pendingOrders = orders.filter(o => o.status === 'processing').length
+    const completedOrders = orders.filter(o => o.status === 'completed').length
     const unreadMessages = messages.filter(m => !m.read).length
 
     return {
@@ -351,7 +351,7 @@ class AdminStore {
     }
   }
 
-  // إعادة تعيين البيانات
+  // Reset Data
   resetToDefaults(): void {
     if (typeof window === 'undefined') return
     localStorage.removeItem('admin_products')
@@ -362,7 +362,7 @@ class AdminStore {
     localStorage.removeItem('admin_visits')
   }
 
-  // سجل الزيارات
+  // Visit Log
   getVisits(): Visit[] {
     return this.getItem<Visit[]>('admin_visits', [])
   }
@@ -375,7 +375,7 @@ class AdminStore {
       createdAt: new Date().toISOString()
     }
     visits.unshift(newVisit)
-    // نحتفظ فقط بآخر 1000 زيارة
+    // Keep only last 1000 visits
     if (visits.length > 1000) {
       visits.pop()
     }

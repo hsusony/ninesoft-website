@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { FaCode, FaMobileAlt, FaPalette, FaRocket, FaChartLine, FaHeadset, FaArrowLeft, FaStar, FaUsers, FaProjectDiagram, FaAward, FaPlay, FaCheckCircle, FaQuoteRight } from 'react-icons/fa'
+import { FaCode, FaMobileAlt, FaPalette, FaRocket, FaChartLine, FaHeadset, FaArrowLeft, FaArrowRight, FaStar, FaUsers, FaProjectDiagram, FaAward, FaPlay, FaCheckCircle, FaQuoteRight } from 'react-icons/fa'
 import { HiSparkles, HiLightningBolt, HiCube } from 'react-icons/hi'
+import { useLanguage } from '@/lib/LanguageContext'
 
 // مواقع ثابتة للجسيمات لتجنب hydration mismatch
 const particlePositions = [
@@ -20,6 +21,7 @@ const particlePositions = [
 // Hero Section Component
 const HeroSection = () => {
   const [mounted, setMounted] = useState(false)
+  const { t, language, dir } = useLanguage()
   
   useEffect(() => {
     setMounted(true)
@@ -66,10 +68,10 @@ const HeroSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: language === 'ar' ? -50 : 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center lg:text-right"
+            className={`text-center ${language === 'ar' ? 'lg:text-right' : 'lg:text-left'}`}
           >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -78,36 +80,36 @@ const HeroSection = () => {
               className="inline-flex items-center gap-3 px-5 py-2.5 bg-gradient-to-r from-primary-500/20 to-primary-600/20 border border-primary-500/30 text-primary-400 rounded-full text-sm font-medium mb-8 backdrop-blur-sm"
             >
               <HiSparkles className="text-lg animate-pulse" />
-              <span>شريك تجارتك التقني المتكامل</span>
+              <span>{t.hero.badge}</span>
             </motion.div>
             
             <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-8 leading-tight">
-              تمكن من إدارة
-              <span className="block mt-2 gradient-text text-glow">حساباتك أونلاين</span>
-              <span className="block mt-2 text-3xl md:text-4xl lg:text-5xl text-gray-300">بكل سهولة</span>
+              {t.hero.title1}
+              <span className="block mt-2 gradient-text text-glow">{t.hero.title2}</span>
+              <span className="block mt-2 text-3xl md:text-4xl lg:text-5xl text-gray-300">{t.hero.title3}</span>
             </h1>
             
             <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              شركة NineSoft عراقية تأسست عام 2010، نوفر مجموعة من البرامج المحاسبية وتصميم برامج حسب الطلب وتصميم المواقع والمتاجر الالكترونية.
+              {t.hero.description}
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+            <div className={`flex flex-col sm:flex-row gap-4 justify-center ${language === 'ar' ? 'lg:justify-start' : 'lg:justify-start'} mb-12`}>
               <Link href="/contact" className="btn-primary flex items-center justify-center gap-3 text-lg">
-                <span>ابدأ الآن</span>
-                <FaArrowLeft className="text-sm" />
+                <span>{t.hero.startNow}</span>
+                {language === 'ar' ? <FaArrowLeft className="text-sm" /> : <FaArrowRight className="text-sm" />}
               </Link>
-              <Link href="/store" className="btn-outline flex items-center justify-center gap-3 text-lg">
+              <a href="https://nine-soft.com/shop" target="_blank" rel="noopener noreferrer" className="btn-outline flex items-center justify-center gap-3 text-lg">
                 <FaPlay className="text-sm" />
-                <span>تصفح منتجاتنا</span>
-              </Link>
+                <span>{t.hero.browseProducts}</span>
+              </a>
             </div>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-8">
               {[
-                { value: '+5000', label: 'تاجر تجزئة', icon: FaUsers },
-                { value: '+75', label: 'موقع إلكتروني', icon: HiCube },
-                { value: '+15', label: 'سنة خبرة', icon: FaAward },
+                { value: '+5000', label: t.hero.merchants, icon: FaUsers },
+                { value: '+75', label: t.hero.websites, icon: HiCube },
+                { value: '+15', label: t.hero.experience, icon: FaAward },
               ].map((stat, index) => (
                 <motion.div
                   key={index}
@@ -169,7 +171,7 @@ const HeroSection = () => {
                   </div>
                   <div>
                     <div className="font-bold text-secondary-800">+150</div>
-                    <div className="text-xs text-gray-500">مشروع مكتمل</div>
+                    <div className="text-xs text-gray-500">{t.hero.completedProjects}</div>
                   </div>
                 </div>
               </motion.div>
@@ -185,7 +187,7 @@ const HeroSection = () => {
                   </div>
                   <div>
                     <div className="font-bold text-secondary-800">99%</div>
-                    <div className="text-xs text-gray-500">رضا العملاء</div>
+                    <div className="text-xs text-gray-500">{t.hero.clientSatisfaction}</div>
                   </div>
                 </div>
               </motion.div>
@@ -201,7 +203,7 @@ const HeroSection = () => {
                   </div>
                   <div>
                     <div className="font-bold text-secondary-800">24/7</div>
-                    <div className="text-xs text-gray-500">دعم فني</div>
+                    <div className="text-xs text-gray-500">{t.hero.techSupport}</div>
                   </div>
                 </div>
               </motion.div>
@@ -230,72 +232,82 @@ const HeroSection = () => {
 
 // Services Section Component
 const ServicesSection = () => {
+  const { t, language } = useLanguage()
   const services = [
     {
       icon: FaCode,
-      title: 'الأنظمة المحاسبية',
-      description: 'نظام حساباتي ERP لإدارة المحلات والشركات متعددة الفروع مع لوحة تحكم متقدمة.',
-      features: ['نظام حساباتي ERP', 'إدارة المخزون', 'التقارير المالية'],
-      color: 'from-orange-500 to-red-500',
+      title: t.homePage.accountingSystems,
+      description: t.homePage.accountingSystemsDesc,
+      features: [t.homePage.accountingFeature1, t.homePage.accountingFeature2, t.homePage.accountingFeature3],
+      iconBg: 'bg-gradient-to-br from-orange-400 to-orange-600',
+      cardBg: 'bg-orange-50/80',
     },
     {
       icon: FaMobileAlt,
-      title: 'تطبيقات الجوال',
-      description: 'نطور تطبيقات ذكية لنظامي iOS و Android مثل تطبيق المندوبين وتطبيق المبيعات.',
-      features: ['تطبيق المندوبين', 'تطبيق المبيعات', 'تطبيقات خاصة'],
-      color: 'from-blue-500 to-cyan-500',
+      title: t.homePage.mobileApps,
+      description: t.homePage.mobileAppsDesc,
+      features: [t.homePage.mobileFeature1, t.homePage.mobileFeature2, t.homePage.mobileFeature3],
+      iconBg: 'bg-gradient-to-br from-blue-400 to-blue-600',
+      cardBg: 'bg-blue-50/80',
     },
     {
       icon: FaPalette,
-      title: 'المواقع والمتاجر',
-      description: 'تصميم وإنشاء المواقع الإلكترونية والمتاجر الاحترافية بأسعار مناسبة.',
-      features: ['مواقع شركات', 'متاجر إلكترونية', 'دومين وهوستنق'],
-      color: 'from-purple-500 to-pink-500',
+      title: t.homePage.websitesEcommerce,
+      description: t.homePage.websitesEcommerceDesc,
+      features: [t.homePage.websiteFeature1, t.homePage.websiteFeature2, t.homePage.websiteFeature3],
+      iconBg: 'bg-gradient-to-br from-pink-400 to-pink-600',
+      cardBg: 'bg-pink-50/80',
     },
     {
       icon: FaChartLine,
-      title: 'نظام المطاعم',
-      description: 'نظام ERP متكامل لإدارة المطاعم والكافيهات مع نقاط البيع.',
-      features: ['إدارة المطاعم', 'نقاط البيع POS', 'إدارة الطلبات'],
-      color: 'from-green-500 to-emerald-500',
+      title: t.homePage.restaurantSystem,
+      description: t.homePage.restaurantSystemDesc,
+      features: [t.homePage.restaurantFeature1, t.homePage.restaurantFeature2, t.homePage.restaurantFeature3],
+      iconBg: 'bg-gradient-to-br from-green-400 to-green-600',
+      cardBg: 'bg-green-50/80',
     },
     {
       icon: FaRocket,
-      title: 'الأجهزة والكاشيرات',
-      description: 'نوفر أجهزة نقاط البيع والكاشيرات والطابعات بأفضل الأسعار.',
-      features: ['كاشيرات', 'طابعات', 'باركود سكانر'],
-      color: 'from-amber-500 to-yellow-500',
+      title: t.homePage.devicesAndCashiers,
+      description: t.homePage.devicesDesc,
+      features: [t.homePage.deviceFeature1, t.homePage.deviceFeature2, t.homePage.deviceFeature3],
+      iconBg: 'bg-gradient-to-br from-amber-400 to-amber-600',
+      cardBg: 'bg-amber-50/80',
     },
     {
       icon: FaHeadset,
-      title: 'الدعم الفني',
-      description: 'فريق دعم فني متخصص متاح للمساعدة وحل المشاكل التقنية.',
-      features: ['دعم فني', 'تدريب', 'صيانة'],
-      color: 'from-teal-500 to-cyan-500',
+      title: t.homePage.technicalSupport,
+      description: t.homePage.technicalSupportDesc,
+      features: [t.homePage.supportFeature1, t.homePage.supportFeature2, t.homePage.supportFeature3],
+      iconBg: 'bg-gradient-to-br from-teal-400 to-teal-600',
+      cardBg: 'bg-teal-50/80',
     },
   ]
 
   return (
     <section className="py-24 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary-500/5 rounded-full blur-3xl"></div>
-      
       <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          <span className="section-badge">
+          <motion.span 
+            initial={{ scale: 0 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-6 py-2.5 bg-primary-50 border border-primary-100 rounded-full text-primary-600 text-sm font-semibold mb-6"
+          >
             <HiSparkles className="text-lg" />
-            خدماتنا المتميزة
-          </span>
-          <h2 className="section-title">ماذا نقدم لك؟</h2>
-          <p className="section-subtitle">
-            نقدم مجموعة متكاملة من الخدمات التقنية والبرمجية التي تلبي جميع احتياجاتك
+            {t.homePage.ourPremiumServices}
+          </motion.span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-secondary-800 mb-6">
+            {t.homePage.whatWeOffer}
+          </h2>
+          <p className="text-lg text-secondary-500 max-w-2xl mx-auto">
+            {t.homePage.servicesDesc}
           </p>
         </motion.div>
 
@@ -310,23 +322,23 @@ const ServicesSection = () => {
               transition={{ delay: index * 0.1 }}
               className="group"
             >
-              <div className="card card-hover-lift h-full relative overflow-hidden">
-                {/* Gradient Background on Hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
-                
-                <div className={`w-16 h-16 bg-gradient-to-br ${service.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`${service.cardBg} rounded-3xl p-8 h-full hover:shadow-2xl hover:shadow-gray-200/50 transition-all duration-500 border border-white/50 backdrop-blur-sm`}>
+                {/* Icon */}
+                <div className={`w-16 h-16 ${service.iconBg} rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
                   <service.icon className="text-2xl text-white" />
                 </div>
                 
-                <h3 className="text-xl font-bold text-secondary-800 mb-3 group-hover:text-primary-600 transition-colors">{service.title}</h3>
+                {/* Title */}
+                <h3 className="text-xl font-bold text-secondary-800 mb-4 group-hover:text-secondary-900 transition-colors">{service.title}</h3>
+                
+                {/* Description */}
                 <p className="text-secondary-500 mb-6 leading-relaxed">{service.description}</p>
                 
+                {/* Features */}
                 <ul className="space-y-3">
                   {service.features.map((feature, i) => (
                     <li key={i} className="flex items-center gap-3 text-sm text-secondary-600">
-                      <span className={`w-6 h-6 bg-gradient-to-br ${service.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                        <FaCheckCircle className="text-white text-xs" />
-                      </span>
+                      <FaCheckCircle className="text-primary-500 flex-shrink-0" />
                       {feature}
                     </li>
                   ))}
@@ -343,10 +355,74 @@ const ServicesSection = () => {
           viewport={{ once: true }}
           className="text-center mt-16"
         >
-          <Link href="/services" className="btn-primary inline-flex items-center gap-3 text-lg">
-            استكشف جميع الخدمات
-            <FaArrowLeft />
+          <Link href="/services" className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-bold rounded-2xl hover:shadow-xl hover:shadow-primary-500/25 transition-all duration-300 text-lg group">
+            {t.homePage.exploreAllServices}
+            {language === 'ar' ? <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" /> : <FaArrowRight className="group-hover:translate-x-1 transition-transform" />}
           </Link>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+// Our Clients Section Component
+const OurClientsSection = () => {
+  const { language } = useLanguage()
+  
+  const clients = [
+    { name: 'نقطة ناين', logo: '/partners/ninepoint.png' },
+    { name: 'شركة الألوان', logo: '/partners/alwan.png' },
+    { name: 'الحافظ جروب', logo: '/partners/alhafidh.png' },
+    { name: 'الخبر العراقي', logo: '/partners/iraqinews.png' },
+    { name: 'اين للإعلام', logo: '/partners/ayn.png' },
+    { name: 'HIF', logo: '/partners/hif.png' },
+  ]
+
+  const sectionTitle = language === 'en' ? 'Our System Users' : language === 'ku' ? 'بەکارهێنەرانی سیستەمەکانمان' : 'من مستخدمين انظمتنا'
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="container mx-auto px-4">
+        {/* Section Title */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-teal-500 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
+            {sectionTitle}
+          </h2>
+        </motion.div>
+
+        {/* Clients Logos */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex justify-center items-center gap-6 md:gap-10 lg:gap-14 overflow-x-auto pb-4"
+        >
+          {clients.map((client, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              whileHover={{ scale: 1.1, y: -5 }}
+              className="group flex-shrink-0"
+            >
+              <div className="w-28 h-28 md:w-32 md:h-32 lg:w-40 lg:h-40 flex items-center justify-center p-4 rounded-2xl hover:shadow-xl hover:shadow-gray-200 transition-all duration-300 bg-white">
+                <img 
+                  src={client.logo} 
+                  alt={client.name}
+                  className="max-w-full max-h-full object-contain"
+                  style={{ imageRendering: 'auto' }}
+                  loading="eager"
+                />
+              </div>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>
@@ -355,11 +431,12 @@ const ServicesSection = () => {
 
 // About Section Component
 const AboutSection = () => {
+  const { t, language } = useLanguage()
   const features = [
-    { icon: FaUsers, title: 'فريق متخصص', desc: 'مطورون ومصممون محترفون', color: 'from-blue-500 to-cyan-500' },
-    { icon: FaProjectDiagram, title: 'منهجية متقدمة', desc: 'نتبع أحدث معايير التطوير', color: 'from-purple-500 to-pink-500' },
-    { icon: FaAward, title: 'جودة عالية', desc: 'نلتزم بأعلى معايير الجودة', color: 'from-amber-500 to-orange-500' },
-    { icon: FaStar, title: 'تميز وإبداع', desc: 'حلول مبتكرة ومميزة', color: 'from-green-500 to-emerald-500' },
+    { icon: FaUsers, title: t.homePage.expertTeam, desc: t.homePage.expertTeamDesc, color: 'from-blue-500 to-cyan-500' },
+    { icon: FaProjectDiagram, title: t.homePage.advancedMethodology, desc: t.homePage.advancedMethodologyDesc, color: 'from-purple-500 to-pink-500' },
+    { icon: FaAward, title: t.homePage.highQuality, desc: t.homePage.highQualityDesc, color: 'from-amber-500 to-orange-500' },
+    { icon: FaStar, title: t.homePage.excellenceInnovation, desc: t.homePage.excellenceInnovationDesc, color: 'from-green-500 to-emerald-500' },
   ]
 
   return (
@@ -395,7 +472,7 @@ const AboutSection = () => {
               >
                 <div className="text-center">
                   <div className="text-5xl font-bold gradient-text mb-2">+15</div>
-                  <div className="text-secondary-600 font-medium">سنة خبرة</div>
+                  <div className="text-secondary-600 font-medium">{t.homePage.yearsExperience}</div>
                 </div>
               </motion.div>
               
@@ -411,12 +488,12 @@ const AboutSection = () => {
                     <FaStar className="text-white text-xl" />
                   </div>
                   <div>
-                    <div className="font-bold text-secondary-800 text-lg">تقييم العملاء</div>
+                    <div className="font-bold text-secondary-800 text-lg">{t.homePage.clientRating}</div>
                     <div className="flex items-center gap-1">
                       {[...Array(5)].map((_, i) => (
                         <FaStar key={i} className="text-yellow-400 text-sm" />
                       ))}
-                      <span className="text-primary-500 font-bold mr-2">4.9</span>
+                      <span className="text-primary-500 font-bold ml-2">4.9</span>
                     </div>
                   </div>
                 </div>
@@ -432,17 +509,17 @@ const AboutSection = () => {
           >
             <span className="section-badge">
               <FaUsers className="text-lg" />
-              من نحن
+              {t.homePage.aboutUs}
             </span>
             <h2 className="text-4xl lg:text-5xl font-bold text-secondary-800 mb-6 leading-tight">
-              NineSoft - شريكك في
-              <span className="block gradient-text mt-2">النجاح الرقمي</span>
+              {t.homePage.nineSoftPartner}
+              <span className="block gradient-text mt-2">{t.homePage.digitalSuccess}</span>
             </h2>
             <p className="text-lg text-secondary-500 leading-relaxed mb-6">
-              نحن فريق من المحترفين المتخصصين في تطوير البرمجيات والحلول التقنية. نؤمن بأن التكنولوجيا يجب أن تكون سهلة الاستخدام وفعالة.
+              {t.homePage.aboutDesc1}
             </p>
             <p className="text-lg text-secondary-500 leading-relaxed mb-10">
-              منذ تأسيسنا عام 2010، أنجزنا خدمة أكثر من <span className="text-primary-500 font-bold">5000 تاجر</span> في جميع محافظات العراق، ونفخر بثقة عملائنا المستمرة بنا.
+              {t.homePage.aboutDesc2} <span className="text-primary-500 font-bold">{t.homePage.merchantsCount}</span> {t.homePage.inAllProvinces}
             </p>
 
             {/* Features Grid */}
@@ -468,8 +545,8 @@ const AboutSection = () => {
             </div>
 
             <Link href="/about" className="btn-primary inline-flex items-center gap-3 text-lg">
-              اعرف المزيد عنا
-              <FaArrowLeft />
+              {t.homePage.learnMoreAboutUs}
+              {language === 'ar' ? <FaArrowLeft /> : <FaArrowRight />}
             </Link>
           </motion.div>
         </div>
@@ -480,27 +557,28 @@ const AboutSection = () => {
 
 // Testimonials Section
 const TestimonialsSection = () => {
+  const { t } = useLanguage()
   const testimonials = [
     {
-      name: 'أحمد الحسيني',
-      role: 'صاحب سوبر ماركت',
-      content: 'نظام حساباتي ساعدني في إدارة محلي بشكل أفضل. التقارير واضحة والدعم الفني ممتاز. أنصح به كل تاجر.',
+      name: t.homePage.testimonial1Name,
+      role: t.homePage.testimonial1Role,
+      content: t.homePage.testimonial1Content,
       rating: 5,
-      image: 'أ',
+      image: 'A',
     },
     {
-      name: 'محمد العبيدي',
-      role: 'صاحب مطعم',
-      content: 'نظام المطاعم سهل جداً ويوفر وقت كبير. الفريق متعاون ومحترف. شكراً NineSoft.',
+      name: t.homePage.testimonial2Name,
+      role: t.homePage.testimonial2Role,
+      content: t.homePage.testimonial2Content,
       rating: 5,
-      image: 'م',
+      image: 'M',
     },
     {
-      name: 'علي الكناني',
-      role: 'صاحب شركة',
-      content: 'تم تصميم موقعنا الإلكتروني باحترافية عالية وفي وقت قياسي. نتائج رائعة وعملاء أكثر.',
+      name: t.homePage.testimonial3Name,
+      role: t.homePage.testimonial3Role,
+      content: t.homePage.testimonial3Content,
       rating: 5,
-      image: 'ع',
+      image: 'A',
     },
   ]
 
@@ -521,11 +599,11 @@ const TestimonialsSection = () => {
         >
           <span className="section-badge-dark">
             <FaQuoteRight className="text-lg" />
-            آراء العملاء
+            {t.homePage.clientReviews}
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">ماذا يقول عملاؤنا</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{t.homePage.whatClientsSay}</h2>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            نفخر بثقة عملائنا الكرام ونسعى دائماً لتقديم أفضل الخدمات
+            {t.homePage.testimonialsDesc}
           </p>
         </motion.div>
 
@@ -574,6 +652,7 @@ const TestimonialsSection = () => {
 
 // CTA Section
 const CTASection = () => {
+  const { t } = useLanguage()
   return (
     <section className="py-24 relative overflow-hidden">
       {/* Background Gradient */}
@@ -612,9 +691,9 @@ const CTASection = () => {
             <HiLightningBolt className="text-4xl text-white" />
           </motion.div>
           
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">جاهز لبدء مشروعك؟</h2>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">{t.homePage.readyToStart}</h2>
           <p className="text-xl text-white/90 max-w-2xl mx-auto mb-10 leading-relaxed">
-            تواصل معنا اليوم واحصل على استشارة مجانية. فريقنا مستعد لمساعدتك في تحويل فكرتك إلى واقع.
+            {t.homePage.ctaDesc}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-5 justify-center">
@@ -622,13 +701,13 @@ const CTASection = () => {
               href="/contact" 
               className="bg-white text-primary-600 font-bold py-4 px-10 rounded-2xl hover:bg-gray-100 transition-all duration-300 shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 text-lg"
             >
-              احصل على عرض سعر
+              {t.homePage.getQuote}
             </Link>
             <Link 
               href="tel:+9647713863214" 
               className="border-2 border-white text-white font-bold py-4 px-10 rounded-2xl hover:bg-white hover:text-primary-600 transition-all duration-300 text-lg"
             >
-              اتصل بنا الآن
+              {t.homePage.callUsNow}
             </Link>
           </div>
         </motion.div>
@@ -637,8 +716,10 @@ const CTASection = () => {
   )
 }
 
-// قسم كن وكيلنا
+// Partner Section - Be Our Agent
 const PartnerSection = () => {
+  const { t, language } = useLanguage()
+  
   return (
     <section className="py-8 px-4 mb-8">
       <div className="container mx-auto">
@@ -648,53 +729,53 @@ const PartnerSection = () => {
           viewport={{ once: true }}
           className="relative bg-gradient-to-br from-blue-600 via-blue-500 to-blue-600 rounded-3xl overflow-hidden min-h-[400px]"
         >
-          {/* خريطة العالم */}
+          {/* World Map */}
           <div className="absolute inset-0">
             <svg 
               viewBox="0 0 1200 500" 
               className="w-full h-full opacity-40"
               preserveAspectRatio="xMidYMid slice"
             >
-              {/* أمريكا الشمالية */}
+              {/* North America */}
               <path
                 d="M150,120 Q180,100 220,110 T280,100 T320,120 Q340,140 330,170 T300,200 Q260,220 220,210 T160,190 Q140,160 150,120Z"
                 fill="rgba(30,58,138,0.8)"
               />
-              {/* أمريكا الجنوبية */}
+              {/* South America */}
               <path
                 d="M220,240 Q250,230 270,250 T280,300 T260,360 Q240,390 220,380 T200,340 T210,280 Q215,250 220,240Z"
                 fill="rgba(30,58,138,0.8)"
               />
-              {/* أوروبا */}
+              {/* Europe */}
               <path
                 d="M480,100 Q520,90 560,100 T620,110 Q640,130 630,150 T600,170 Q560,180 520,170 T480,140 Q470,120 480,100Z"
                 fill="rgba(30,58,138,0.8)"
               />
-              {/* أفريقيا */}
+              {/* Africa */}
               <path
                 d="M500,180 Q540,170 580,185 T620,230 T610,300 Q590,360 550,370 T490,340 T470,280 Q465,220 500,180Z"
                 fill="rgba(30,58,138,0.8)"
               />
-              {/* آسيا */}
+              {/* Asia */}
               <path
                 d="M650,80 Q720,60 800,70 T900,90 T980,120 Q1020,150 1000,190 T940,230 Q880,250 800,240 T680,200 Q640,160 650,80Z"
                 fill="rgba(30,58,138,0.8)"
               />
-              {/* الشرق الأوسط - مميز */}
+              {/* Middle East - highlighted */}
               <path
                 d="M620,150 Q660,140 700,155 T720,200 Q710,230 680,240 T620,230 Q600,200 620,150Z"
                 fill="rgba(37,99,235,0.9)"
                 className="animate-pulse"
               />
-              {/* أستراليا */}
+              {/* Australia */}
               <path
                 d="M900,300 Q950,290 1000,310 T1040,360 Q1030,400 980,410 T900,390 Q870,360 900,300Z"
                 fill="rgba(30,58,138,0.8)"
               />
               
-              {/* نقاط المدن/الوكلاء */}
+              {/* Cities/Agents points */}
               <g className="animate-pulse">
-                {/* العراق - النقطة الرئيسية */}
+                {/* Iraq - Main point */}
                 <circle cx="660" cy="180" r="12" fill="#f97316">
                   <animate attributeName="r" values="10;14;10" dur="2s" repeatCount="indefinite"/>
                 </circle>
@@ -704,7 +785,7 @@ const PartnerSection = () => {
                 </circle>
               </g>
               
-              {/* نقاط الوكلاء المحتملين */}
+              {/* Potential agents points */}
               <circle cx="200" cy="150" r="5" fill="rgba(255,255,255,0.6)"/>
               <circle cx="240" cy="300" r="4" fill="rgba(255,255,255,0.5)"/>
               <circle cx="520" cy="130" r="5" fill="rgba(255,255,255,0.6)"/>
@@ -715,7 +796,7 @@ const PartnerSection = () => {
               <circle cx="700" cy="200" r="6" fill="rgba(251,146,60,0.8)"/>
               <circle cx="620" cy="190" r="5" fill="rgba(251,146,60,0.7)"/>
               
-              {/* خطوط الاتصال */}
+              {/* Connection lines */}
               <g stroke="rgba(255,255,255,0.2)" strokeWidth="1" fill="none">
                 <path d="M660,180 Q500,150 520,130">
                   <animate attributeName="stroke-opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite"/>
@@ -744,7 +825,7 @@ const PartnerSection = () => {
               viewport={{ once: true }}
               className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             >
-              كن وكيل شركة NineSoft
+              {t.homePage.becomeAgent}
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -753,7 +834,7 @@ const PartnerSection = () => {
               transition={{ delay: 0.1 }}
               className="text-3xl md:text-4xl font-bold text-white/90 mb-10"
             >
-              أينما كنت
+              {t.homePage.whereeverYouAre}
             </motion.p>
             
             <motion.div
@@ -766,13 +847,13 @@ const PartnerSection = () => {
                 href="/agent-request"
                 className="inline-flex items-center gap-3 bg-white text-blue-600 font-bold py-4 px-12 rounded-full hover:bg-gray-100 transition-all duration-300 shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 text-lg group"
               >
-                <span>طلب وكالة</span>
-                <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
+                <span>{t.homePage.requestAgency}</span>
+                {language === 'ar' ? <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" /> : <FaArrowRight className="group-hover:translate-x-1 transition-transform" />}
               </Link>
             </motion.div>
           </div>
           
-          {/* عناصر زخرفية متحركة */}
+          {/* Animated decorative elements */}
           <motion.div 
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity }}
@@ -805,6 +886,7 @@ export default function Home() {
     <>
       <HeroSection />
       <ServicesSection />
+      <OurClientsSection />
       <AboutSection />
       <TestimonialsSection />
       <CTASection />

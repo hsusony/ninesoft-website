@@ -5,8 +5,10 @@ import { motion } from 'framer-motion'
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaClock, FaPaperPlane, FaCheckCircle } from 'react-icons/fa'
 import { HiSparkles } from 'react-icons/hi'
 import { MessagesAPI } from '@/lib/dbApi'
+import { useLanguage } from '@/lib/LanguageContext'
 
 export default function ContactPage() {
+  const { t } = useLanguage()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,9 +34,9 @@ export default function ContactPage() {
       await MessagesAPI.create({
         name: formData.name,
         email: formData.email,
-        phone: formData.phone || 'غير محدد',
-        subject: subject || 'رسالة جديدة',
-        message: `${formData.message}${formData.budget ? '\n\nالميزانية المتوقعة: ' + formData.budget : ''}`
+        phone: formData.phone || t.contact.notSpecified,
+        subject: subject || t.contact.newMessage,
+        message: `${formData.message}${formData.budget ? '\n\n' + t.contact.expectedBudget + ': ' + formData.budget : ''}`
       })
       
       setIsSubmitted(true)
@@ -50,7 +52,7 @@ export default function ContactPage() {
       setTimeout(() => setIsSubmitted(false), 5000)
     } catch (error) {
       console.error('Error sending message:', error)
-      alert('حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.')
+      alert(t.contact.errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -63,29 +65,29 @@ export default function ContactPage() {
   const contactInfo = [
     {
       icon: FaPhone,
-      title: 'اتصل بنا',
+      title: t.contact.callUs,
       details: ['+964 771 386 3214', '+964 781 198 7844'],
       action: 'tel:+9647713863214',
       color: 'from-blue-500 to-cyan-500',
     },
     {
       icon: FaEnvelope,
-      title: 'البريد الإلكتروني',
+      title: t.contact.emailTitle,
       details: ['admin@nine-soft.com'],
       action: 'mailto:admin@nine-soft.com',
       color: 'from-purple-500 to-pink-500',
     },
     {
       icon: FaMapMarkerAlt,
-      title: 'العنوان',
-      details: ['العراق - بغداد', 'شارع الصناعة - مجمع الحارث'],
+      title: t.contact.addressTitle,
+      details: [t.contact.addressText],
       action: '#',
       color: 'from-orange-500 to-red-500',
     },
     {
       icon: FaClock,
-      title: 'ساعات العمل',
-      details: ['السبت - الخميس', '9:00 ص - 6:00 م'],
+      title: t.contact.workHoursTitle,
+      details: [t.contact.workHoursText],
       action: '#',
       color: 'from-green-500 to-emerald-500',
     },
@@ -109,13 +111,13 @@ export default function ContactPage() {
           >
             <span className="section-badge-dark">
               <HiSparkles className="text-lg" />
-              تواصل معنا
+              {t.contact.title}
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              نحن هنا <span className="gradient-text text-glow">لمساعدتك</span>
+              {t.contact.subtitle} <span className="gradient-text text-glow"></span>
             </h1>
             <p className="text-xl text-gray-400 leading-relaxed">
-              تواصل معنا اليوم للحصول على استشارة مجانية. فريقنا جاهز للإجابة على جميع استفساراتك
+              {t.contact.heroDesc}
             </p>
           </motion.div>
         </div>
@@ -139,7 +141,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="font-bold text-secondary-800 text-lg mb-3">{info.title}</h3>
                 {info.details.map((detail, i) => (
-                  <p key={i} className="text-secondary-500">{detail}</p>
+                  <p key={i} className="text-secondary-500" dir="ltr">{detail}</p>
                 ))}
               </motion.a>
             ))}
@@ -158,8 +160,8 @@ export default function ContactPage() {
               viewport={{ once: true }}
             >
               <div className="bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 p-10 border border-gray-100">
-                <h2 className="text-2xl font-bold text-secondary-800 mb-2">أرسل لنا رسالة</h2>
-                <p className="text-secondary-500 mb-8">سنرد عليك في أقرب وقت ممكن</p>
+                <h2 className="text-2xl font-bold text-secondary-800 mb-2">{t.contact.send}</h2>
+                <p className="text-secondary-500 mb-8">{t.contact.heroDesc}</p>
 
                 {isSubmitted ? (
                   <motion.div
@@ -170,14 +172,14 @@ export default function ContactPage() {
                     <div className="w-24 h-24 bg-gradient-to-br from-green-400 to-green-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-green-500/30">
                       <FaCheckCircle className="text-5xl text-white" />
                     </div>
-                    <h3 className="text-2xl font-bold text-secondary-800 mb-3">تم الإرسال بنجاح!</h3>
-                    <p className="text-secondary-500 text-lg">سنتواصل معك قريباً</p>
+                    <h3 className="text-2xl font-bold text-secondary-800 mb-3">{t.contact.successMessage}</h3>
+                    <p className="text-secondary-500 text-lg"></p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-secondary-700 font-medium mb-3">الاسم الكامل *</label>
+                        <label className="block text-secondary-700 font-medium mb-3">{t.contact.name} *</label>
                         <input
                           type="text"
                           name="name"
@@ -185,11 +187,11 @@ export default function ContactPage() {
                           onChange={handleChange}
                           required
                           className="input-field"
-                          placeholder="أدخل اسمك"
+                          placeholder=""
                         />
                       </div>
                       <div>
-                        <label className="block text-secondary-700 font-medium mb-3">البريد الإلكتروني *</label>
+                        <label className="block text-secondary-700 font-medium mb-3">{t.contact.email} *</label>
                         <input
                           type="email"
                           name="email"
@@ -204,7 +206,7 @@ export default function ContactPage() {
 
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-secondary-700 font-medium mb-3">رقم الجوال</label>
+                        <label className="block text-secondary-700 font-medium mb-3">{t.contact.phone}</label>
                         <input
                           type="tel"
                           name="phone"
@@ -215,43 +217,43 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-secondary-700 font-medium mb-3">نوع المشروع</label>
+                        <label className="block text-secondary-700 font-medium mb-3">{t.contact.projectType}</label>
                         <select
                           name="projectType"
                           value={formData.projectType}
                           onChange={handleChange}
                           className="input-field"
                         >
-                          <option value="">اختر نوع المشروع</option>
-                          <option value="accounting">نظام محاسبي</option>
-                          <option value="website">موقع إلكتروني</option>
-                          <option value="mobile-app">تطبيق جوال</option>
-                          <option value="ecommerce">متجر إلكتروني</option>
-                          <option value="restaurant">نظام مطاعم</option>
-                          <option value="other">أخرى</option>
+                          <option value="">{t.contact.selectProjectType}</option>
+                          <option value="accounting">{t.contact.accountingSystem}</option>
+                          <option value="website">{t.contact.websiteProject}</option>
+                          <option value="mobile-app">{t.contact.mobileApp}</option>
+                          <option value="ecommerce">{t.contact.websiteProject}</option>
+                          <option value="restaurant">{t.services.restaurant}</option>
+                          <option value="other">{t.contact.otherProject}</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-secondary-700 font-medium mb-3">الميزانية المتوقعة</label>
+                      <label className="block text-secondary-700 font-medium mb-3">{t.contact.budget}</label>
                       <select
                         name="budget"
                         value={formData.budget}
                         onChange={handleChange}
                         className="input-field"
                       >
-                        <option value="">اختر الميزانية</option>
-                        <option value="less-500">أقل من 500,000 ع.د</option>
-                        <option value="500-1000">500,000 - 1,000,000 ع.د</option>
-                        <option value="1000-2000">1,000,000 - 2,000,000 ع.د</option>
-                        <option value="2000-5000">2,000,000 - 5,000,000 ع.د</option>
-                        <option value="more-5000">أكثر من 5,000,000 ع.د</option>
+                        <option value="">{t.contact.selectBudget}</option>
+                        <option value="less-500">{t.contact.budgetLess500}</option>
+                        <option value="500-1000">{t.contact.budget500to1000}</option>
+                        <option value="1000-2000">{t.contact.budget1000to2000}</option>
+                        <option value="2000-5000">{t.contact.budget2000to5000}</option>
+                        <option value="more-5000">{t.contact.budgetMore5000}</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block text-secondary-700 font-medium mb-3">رسالتك *</label>
+                      <label className="block text-secondary-700 font-medium mb-3">{t.contact.message} *</label>
                       <textarea
                         name="message"
                         value={formData.message}
@@ -259,13 +261,13 @@ export default function ContactPage() {
                         required
                         rows={5}
                         className="input-field resize-none"
-                        placeholder="اكتب تفاصيل مشروعك هنا..."
+                        placeholder=""
                       ></textarea>
                     </div>
 
                     <button type="submit" className="w-full btn-primary flex items-center justify-center gap-3 text-lg py-4">
                       <FaPaperPlane />
-                      إرسال الرسالة
+                      {isLoading ? t.contact.sending : t.contact.send}
                     </button>
                   </form>
                 )}
@@ -287,8 +289,8 @@ export default function ContactPage() {
                     <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary-500/30">
                       <FaMapMarkerAlt className="text-4xl text-white" />
                     </div>
-                    <p className="text-secondary-800 font-bold text-xl">العراق - بغداد</p>
-                    <p className="text-secondary-500">شارع الصناعة - مجمع الحارث</p>
+                    <p className="text-secondary-800 font-bold text-xl">{t.contact.addressText}</p>
+                    <p className="text-secondary-500"></p>
                   </div>
                 </div>
               </div>
@@ -304,12 +306,12 @@ export default function ContactPage() {
                       <FaWhatsapp className="text-4xl" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold">تواصل عبر الواتساب</h3>
-                      <p className="text-white/80">رد فوري على استفساراتك</p>
+                      <h3 className="text-2xl font-bold">{t.contact.contactViaWhatsapp}</h3>
+                      <p className="text-white/80">{t.contact.whatsappDesc}</p>
                     </div>
                   </div>
                   <p className="text-white/90 mb-8 text-lg leading-relaxed">
-                    للحصول على رد سريع، تواصل معنا مباشرة عبر الواتساب. فريقنا متاح للرد على جميع استفساراتك.
+                    {t.contact.heroDesc}
                   </p>
                   <a
                     href="https://wa.me/9647713863214"
@@ -317,7 +319,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-block bg-white text-green-600 font-bold py-4 px-10 rounded-2xl hover:bg-gray-100 transition-all duration-300 shadow-xl text-lg"
                   >
-                    ابدأ المحادثة الآن
+                    {t.contact.startChat}
                   </a>
                 </div>
               </div>
@@ -326,20 +328,20 @@ export default function ContactPage() {
               <div className="bg-white rounded-[2rem] shadow-2xl shadow-gray-200/50 p-10 border border-gray-100">
                 <h3 className="text-xl font-bold text-secondary-800 mb-6 flex items-center gap-2">
                   <span className="w-8 h-1 bg-gradient-to-r from-primary-500 to-primary-600 rounded-full"></span>
-                  الأسئلة الشائعة
+                  {t.contact.orContactUs}
                 </h3>
                 <div className="space-y-5">
                   <div className="border-b border-gray-100 pb-5">
-                    <h4 className="font-bold text-secondary-700 mb-2">كم تستغرق مدة تنفيذ المشروع؟</h4>
-                    <p className="text-secondary-500">تعتمد على حجم المشروع، عادة من 2-8 أسابيع.</p>
+                    <h4 className="font-bold text-secondary-700 mb-2">{t.contact.callUs}</h4>
+                    <p className="text-secondary-500" dir="ltr">+964 771 386 3214</p>
                   </div>
                   <div className="border-b border-gray-100 pb-5">
-                    <h4 className="font-bold text-secondary-700 mb-2">هل تقدمون دعم فني بعد التسليم؟</h4>
-                    <p className="text-secondary-500">نعم، نقدم دعم فني مجاني لمدة عام كامل.</p>
+                    <h4 className="font-bold text-secondary-700 mb-2">{t.contact.emailTitle}</h4>
+                    <p className="text-secondary-500" dir="ltr">admin@nine-soft.com</p>
                   </div>
                   <div>
-                    <h4 className="font-bold text-secondary-700 mb-2">ما هي طرق الدفع المتاحة؟</h4>
-                    <p className="text-secondary-500">تحويل بنكي، نقداً، أو دفعات على مراحل.</p>
+                    <h4 className="font-bold text-secondary-700 mb-2">{t.contact.workHoursTitle}</h4>
+                    <p className="text-secondary-500">{t.contact.workHoursText}</p>
                   </div>
                 </div>
               </div>

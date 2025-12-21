@@ -5,72 +5,74 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { FaShoppingCart, FaStar, FaHeart, FaShare, FaCheck, FaArrowRight, FaMinus, FaPlus, FaTag, FaShieldAlt } from 'react-icons/fa'
 import { HiSparkles, HiLightningBolt } from 'react-icons/hi'
+import { useLanguage } from '@/lib/LanguageContext'
 
 // Product Data (in real app, this would come from API)
 const getProduct = (id: string) => ({
   id: parseInt(id),
-  name: 'نظام إدارة المتاجر الإلكترونية',
-  description: 'نظام متكامل لإدارة متجرك الإلكتروني مع لوحة تحكم متقدمة. يتضمن جميع الميزات التي تحتاجها لإدارة متجرك بكفاءة عالية.',
-  longDescription: `نظام إدارة المتاجر الإلكترونية من NineSoft هو الحل الأمثل لأصحاب الأعمال الذين يرغبون في إنشاء وإدارة متجر إلكتروني احترافي.
+  name: 'E-commerce Management System',
+  description: 'Integrated system for managing your online store with advanced control panel. Includes all features you need to manage your store efficiently.',
+  longDescription: `NineSoft E-commerce Management System is the perfect solution for business owners who want to create and manage a professional online store.
 
-يتميز النظام بواجهة مستخدم سهلة وبديهية، مع لوحة تحكم شاملة تمكنك من إدارة جميع جوانب متجرك من مكان واحد.
+The system features an easy and intuitive user interface, with a comprehensive control panel that enables you to manage all aspects of your store from one place.
 
-الميزات الرئيسية:
-• إدارة المنتجات والمخزون
-• نظام طلبات متقدم
-• تقارير وإحصائيات تفصيلية
-• دعم بوابات دفع متعددة
-• نظام خصومات وكوبونات
-• إدارة العملاء والشحن
-• تكامل مع شركات الشحن
-• دعم اللغة العربية والإنجليزية`,
+Key Features:
+• Product and inventory management
+• Advanced order system
+• Detailed reports and statistics
+• Multiple payment gateway support
+• Discount and coupon system
+• Customer and shipping management
+• Integration with shipping companies
+• Arabic and English language support`,
   price: 2500,
   originalPrice: 3500,
-  category: 'أنظمة متكاملة',
+  category: 'Integrated Systems',
   rating: 4.9,
   reviews: 45,
   sales: 156,
   features: [
-    'لوحة تحكم متقدمة وسهلة الاستخدام',
-    'إدارة المخزون بشكل آلي',
-    'تقارير مفصلة للمبيعات',
-    'دعم فني لمدة سنة',
-    'تحديثات مجانية',
-    'تكامل مع بوابات الدفع',
-    'نظام إشعارات ذكي',
-    'دعم متعدد اللغات',
+    'Advanced and easy-to-use control panel',
+    'Automatic inventory management',
+    'Detailed sales reports',
+    'One year technical support',
+    'Free updates',
+    'Payment gateway integration',
+    'Smart notification system',
+    'Multi-language support',
   ],
   requirements: [
-    'استضافة Linux/Windows',
-    'PHP 8.0 أو أحدث',
-    'MySQL 5.7 أو أحدث',
+    'Linux/Windows hosting',
+    'PHP 8.0 or newer',
+    'MySQL 5.7 or newer',
     'SSL Certificate',
   ],
   images: ['/products/ecommerce-1.png', '/products/ecommerce-2.png', '/products/ecommerce-3.png'],
 })
 
 const relatedProducts = [
-  { id: 4, name: 'نظام حجز المواعيد', price: 1800, rating: 4.9 },
-  { id: 7, name: 'نظام نقاط البيع POS', price: 3200, rating: 4.9 },
-  { id: 6, name: 'تطبيق إدارة المهام', price: 1200, rating: 4.8 },
+  { id: 4, name: 'Appointment Booking System', price: 1800, rating: 4.9 },
+  { id: 7, name: 'POS System', price: 3200, rating: 4.9 },
+  { id: 6, name: 'Task Management App', price: 1200, rating: 4.8 },
 ]
 
 export default function ProductPage({ params }: { params: { id: string } }) {
+  const { t, dir } = useLanguage()
   const product = getProduct(params.id)
   const [quantity, setQuantity] = useState(1)
   const [activeTab, setActiveTab] = useState('description')
   const discount = Math.round((1 - product.price / product.originalPrice) * 100)
 
   return (
-    <main className="pt-24 pb-16 relative">
+    <main className="pt-24 pb-16 relative" dir={dir}>
       <div className="absolute inset-0 mesh-gradient opacity-30"></div>
       
       <div className="container mx-auto px-4 relative z-10">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-secondary-500 mb-10 bg-white/50 backdrop-blur-sm rounded-xl px-5 py-3 inline-flex">
-          <Link href="/" className="hover:text-primary-500 transition-colors">الرئيسية</Link>
+          <Link href="/" className="hover:text-primary-500 transition-colors">{t.nav.home}</Link>
           <span>/</span>
-          <Link href="/store" className="hover:text-primary-500 transition-colors">المتجر</Link>
+          <Link href="/store" className="hover:text-primary-500 transition-colors">{t.nav.store}</Link>
           <span>/</span>
           <span className="text-primary-500 font-medium">{product.name}</span>
         </nav>
@@ -92,7 +94,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               
               {/* Discount Badge */}
               <div className="absolute top-6 right-6 bg-green-500 text-white px-4 py-2 rounded-xl font-bold shadow-lg">
-                خصم {discount}%
+                {discount}% OFF
               </div>
             </div>
             <div className="grid grid-cols-3 gap-4">
@@ -126,10 +128,10 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     className={`text-lg ${i < Math.floor(product.rating) ? 'text-yellow-500' : 'text-gray-300'}`}
                   />
                 ))}
-                <span className="text-secondary-600 font-medium mr-2">({product.reviews} تقييم)</span>
+                <span className="text-secondary-600 font-medium mr-2">({product.reviews} reviews)</span>
               </div>
               <span className="w-px h-5 bg-gray-300"></span>
-              <span className="text-secondary-600">{product.sales} عملية بيع</span>
+              <span className="text-secondary-600">{product.sales} sales</span>
             </div>
 
             <p className="text-lg text-secondary-600 leading-relaxed mb-8">{product.description}</p>
@@ -137,13 +139,13 @@ export default function ProductPage({ params }: { params: { id: string } }) {
             {/* Price */}
             <div className="bg-white rounded-[2rem] p-8 mb-8 shadow-xl shadow-gray-200/50 border border-gray-100">
               <div className="flex items-center gap-4 mb-6">
-                <span className="text-5xl font-bold text-primary-500">{product.price.toLocaleString()} ر.س</span>
-                <span className="text-xl text-secondary-400 line-through">{product.originalPrice.toLocaleString()} ر.س</span>
+                <span className="text-5xl font-bold text-primary-500">${product.price.toLocaleString()}</span>
+                <span className="text-xl text-secondary-400 line-through">${product.originalPrice.toLocaleString()}</span>
               </div>
 
               {/* Quantity */}
               <div className="flex items-center gap-6 mb-8">
-                <span className="text-secondary-700 font-semibold">الكمية:</span>
+                <span className="text-secondary-700 font-semibold">{t.cart.quantity}:</span>
                 <div className="flex items-center bg-gray-100 rounded-2xl overflow-hidden">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -165,7 +167,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
               <div className="flex gap-4">
                 <button className="flex-1 btn-primary flex items-center justify-center gap-3 text-lg">
                   <FaShoppingCart />
-                  أضف للسلة
+                  {t.store.addToCart}
                 </button>
                 <button className="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center hover:bg-red-50 hover:text-red-500 transition-all">
                   <FaHeart className="text-xl" />
@@ -194,10 +196,10 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         <div className="mb-20">
           <div className="flex border-b-2 border-gray-200 mb-10">
             {[
-              { id: 'description', label: 'الوصف' },
-              { id: 'features', label: 'المميزات' },
-              { id: 'requirements', label: 'المتطلبات' },
-              { id: 'reviews', label: 'التقييمات' },
+              { id: 'description', label: 'Description' },
+              { id: 'features', label: 'Features' },
+              { id: 'requirements', label: 'Requirements' },
+              { id: 'reviews', label: 'Reviews' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -242,7 +244,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
 
             {activeTab === 'requirements' && (
               <div className="space-y-5">
-                <h3 className="text-2xl font-bold text-secondary-800 mb-6">متطلبات التشغيل</h3>
+                <h3 className="text-2xl font-bold text-secondary-800 mb-6">System Requirements</h3>
                 {product.requirements.map((req, index) => (
                   <div key={index} className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
                     <div className="w-3 h-3 bg-primary-500 rounded-full"></div>
@@ -258,7 +260,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                   <FaStar className="text-5xl text-yellow-500" />
                 </div>
                 <div className="text-6xl font-bold text-secondary-800 mb-3">{product.rating}</div>
-                <div className="text-lg text-secondary-500 mb-8">من 5 - بناءً على {product.reviews} تقييم</div>
+                <div className="text-lg text-secondary-500 mb-8">out of 5 - based on {product.reviews} reviews</div>
                 <div className="flex justify-center gap-3">
                   {[5, 4, 3, 2, 1].map((star) => (
                     <div key={star} className="flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-xl">
@@ -275,9 +277,9 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         {/* Related Products */}
         <div>
           <div className="flex items-center justify-between mb-10">
-            <h2 className="text-3xl font-bold text-secondary-800">منتجات مشابهة</h2>
+            <h2 className="text-3xl font-bold text-secondary-800">Related Products</h2>
             <Link href="/store" className="text-primary-500 font-semibold hover:underline">
-              عرض الكل
+              {t.common.viewAll}
             </Link>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -296,7 +298,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
                     {product.name}
                   </h3>
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-primary-500">{product.price.toLocaleString()} ر.س</span>
+                    <span className="text-2xl font-bold text-primary-500">${product.price.toLocaleString()}</span>
                     <div className="flex items-center gap-2 bg-yellow-50 px-3 py-1.5 rounded-lg">
                       <FaStar className="text-yellow-500" />
                       <span className="font-semibold text-secondary-700">{product.rating}</span>

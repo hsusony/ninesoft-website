@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "NineSoft - Professional Software Company Website & Store",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 0.0.0.0",
     "build": "prisma generate && next build",
-    "start": "next start",
+    "start": "next start -H 0.0.0.0",
     "lint": "next lint",
     "postinstall": "prisma generate"
   },

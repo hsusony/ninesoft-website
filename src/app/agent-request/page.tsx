@@ -12,89 +12,89 @@ import {
 import { HiSparkles } from 'react-icons/hi'
 import { AgentRequestsAPI } from '@/lib/dbApi'
 
-// شروط الوكالة
+// Agency terms
 const agentTerms = {
   agentRequirements: [
-    'توفير مكتب على الأقل وتضمين اسم وشعار شركة NineSoft في اللوحة الإعلانية لواجهة المكتب وشرط التفرغ للمكتب',
-    'الالتزام بخدمات ما بعد البيع مع الزبون والتكفل بالتدريب والدعم الفني والصيانة والتحديثات',
-    'التكفل بالدعم الفني لزبائن في منطقته الذين سبق واشتروا البرنامج من الشركة أو وكيل سابق',
-    'توفير خط اتصالات مفتوح دائماً لخدمة الزبائن',
-    'الترويج في المنطقة المسؤولة عنها عن طريق نشر البروشورات وتوظيف مروج واستخدام منصات التواصل الاجتماعي',
-    'تحقيق نسبة المبيعات المطلوبة والمقدرة من الشركة حسب المواسم',
-    'الالتزام بالأسعار المقدرة من قبل الشركة لضمان الشفافية مع الزبائن',
-    'توقيع العقد مع الوكيل بعد بيع 5 نسخ رئيسية من إحدى برامج الشركة',
-    'أن يمتلك الوكيل خبرة في مجال ربط الشبكات الداخلية أو تعيين موظف يمتلك الخبرة',
-    'أن يمتلك الوكيل خبرة في الطابعات وتعريف الطابعات الـ IP على الشبكة لمشاركة الطابعة مع عدة حاسبات والطابعات الحرارية التي تثبت في مطابخ المطاعم',
-    'أن يمتلك الوكيل خبرة في التعامل مع مشاكل الويندوز لحل المشاكل التي قد تؤدي لفقدان بيانات الزبون',
-    'أن يمتلك الوكيل خبرة في التعامل مع برنامج SQL Server وطريقة تنصيبه',
-    'أن يبقى مواظباً لتعلم كل ما هو جديد في أنظمة NineSoft المحاسبية',
-    'أن يلتزم بشروط العقد الذي سيتم إرساله لاحقاً بعد حصول موافقة الشركة على طلب الوكالة'
+    'Provide at least one office and include NineSoft company name and logo on the office signage, with full dedication to the office',
+    'Commit to after-sales services with customers including training, technical support, maintenance, and updates',
+    'Provide technical support to customers in your area who previously purchased software from the company or previous agents',
+    'Maintain a communication line that is always open for customer service',
+    'Promote in your responsible area through distributing brochures, hiring a promoter, and using social media platforms',
+    'Achieve the required sales rate estimated by the company according to seasons',
+    'Adhere to prices set by the company to ensure transparency with customers',
+    'Sign the contract with the agent after selling 5 main copies of one of the company\'s software',
+    'The agent must have experience in internal network connectivity or hire an employee with the expertise',
+    'The agent must have experience with printers and setting up IP printers on the network for printer sharing with multiple computers and thermal printers installed in restaurant kitchens',
+    'The agent must have experience dealing with Windows problems to solve issues that may lead to customer data loss',
+    'The agent must have experience with SQL Server program and its installation method',
+    'Stay committed to learning everything new in NineSoft accounting systems',
+    'Commit to the contract terms that will be sent later after the company approves the agency request'
   ],
   companyCommitments: [
-    'الإعلانات في شبكات التواصل الاجتماعي',
-    'توفير الأجهزة المستخدمة مع البرنامج بأرخص الأسعار ومن أفضل المناشئ (الكاشيرات وماسحات الباركود وطابعات الفواتير)',
-    'تصاميم البروشورات المطبوعة بيد أمهر المصممين لضمان التميز',
-    'تحويل الزبائن الذين ضمن منطقة الوكيل إليه في حال اتصال الزبون مباشرة إلى الشركة',
-    'ذكر اسم الوكيل ووسائل الاتصال به في الموقع الرسمي للشركة'
+    'Advertising on social media networks',
+    'Provide devices used with the software at the best prices from the best manufacturers (cashiers, barcode scanners, and invoice printers)',
+    'Printed brochure designs by the most skilled designers to ensure excellence',
+    'Transfer customers within the agent\'s area to them if the customer contacts the company directly',
+    'Mention the agent\'s name and contact information on the company\'s official website'
   ]
 }
 
-// قائمة المحافظات العراقية
+// Iraqi governorates list
 const iraqiGovernorates = [
-  'بغداد',
-  'البصرة',
-  'نينوى',
-  'أربيل',
-  'النجف',
-  'كركوك',
-  'السليمانية',
-  'ذي قار',
-  'بابل',
-  'ديالى',
-  'الأنبار',
-  'كربلاء',
-  'واسط',
-  'صلاح الدين',
-  'القادسية',
-  'المثنى',
-  'ميسان',
-  'دهوك'
+  'Baghdad',
+  'Basra',
+  'Nineveh',
+  'Erbil',
+  'Najaf',
+  'Kirkuk',
+  'Sulaymaniyah',
+  'Dhi Qar',
+  'Babylon',
+  'Diyala',
+  'Anbar',
+  'Karbala',
+  'Wasit',
+  'Saladin',
+  'Al-Qadisiyyah',
+  'Al-Muthanna',
+  'Maysan',
+  'Duhok'
 ]
 
-// قائمة الدول العربية والعالمية
+// Countries list
 const countries = [
-  'السعودية',
-  'الإمارات',
-  'الكويت',
-  'قطر',
-  'البحرين',
-  'عمان',
-  'الأردن',
-  'لبنان',
-  'سوريا',
-  'مصر',
-  'ليبيا',
-  'تونس',
-  'الجزائر',
-  'المغرب',
-  'السودان',
-  'اليمن',
-  'تركيا',
-  'إيران',
-  'باكستان',
-  'الهند',
-  'ماليزيا',
-  'إندونيسيا',
-  'المملكة المتحدة',
-  'ألمانيا',
-  'فرنسا',
-  'أمريكا',
-  'كندا',
-  'أستراليا',
-  'أخرى'
+  'Saudi Arabia',
+  'United Arab Emirates',
+  'Kuwait',
+  'Qatar',
+  'Bahrain',
+  'Oman',
+  'Jordan',
+  'Lebanon',
+  'Syria',
+  'Egypt',
+  'Libya',
+  'Tunisia',
+  'Algeria',
+  'Morocco',
+  'Sudan',
+  'Yemen',
+  'Turkey',
+  'Iran',
+  'Pakistan',
+  'India',
+  'Malaysia',
+  'Indonesia',
+  'United Kingdom',
+  'Germany',
+  'France',
+  'United States',
+  'Canada',
+  'Australia',
+  'Other'
 ]
 
-// بيانات فورم داخل العراق
+// Inside Iraq form data
 interface InsideIraqFormData {
   fullName: string
   phone: string
@@ -106,7 +106,7 @@ interface InsideIraqFormData {
   notes: string
 }
 
-// بيانات فورم خارج العراق
+// Outside Iraq form data
 interface OutsideIraqFormData {
   country: string
   fullName: string
@@ -119,27 +119,20 @@ interface OutsideIraqFormData {
 }
 
 interface FormData {
-  // معلومات شخصية
   fullName: string
   email: string
   phone: string
   whatsapp: string
-  
-  // معلومات العمل
   companyName: string
   jobTitle: string
   country: string
   city: string
   address: string
-  
-  // معلومات الوكالة
   businessType: string
   currentBusiness: string
   experienceYears: string
   teamSize: string
   targetMarket: string
-  
-  // معلومات إضافية
   howDidYouHear: string
   previousExperience: string
   whyPartner: string
@@ -208,9 +201,9 @@ export default function AgentRequestPage() {
     const newErrors: Record<string, string> = {}
     
     if (!formData.email.trim()) {
-      newErrors.email = 'البريد الإلكتروني مطلوب'
+      newErrors.email = 'Email is required'
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'بريد إلكتروني غير صالح'
+      newErrors.email = 'Invalid email address'
     }
     
     setErrors(newErrors)
@@ -223,7 +216,7 @@ export default function AgentRequestPage() {
   const handleRegionContinue = () => {
     if (selectedRegion) {
       if (selectedRegion === 'inside') {
-        updateFormData('country', 'العراق')
+        updateFormData('country', 'Iraq')
       }
       setShowForm(true)
     }
@@ -253,15 +246,13 @@ export default function AgentRequestPage() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, region: 'inside' | 'outside') => {
     const file = e.target.files?.[0]
     if (file) {
-      // التحقق من نوع الملف
       const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
       if (!allowedTypes.includes(file.type)) {
-        setErrors(prev => ({ ...prev, cvFile: 'يجب أن يكون الملف PDF أو Word فقط' }))
+        setErrors(prev => ({ ...prev, cvFile: 'File must be PDF or Word only' }))
         return
       }
-      // التحقق من حجم الملف (10MB)
       if (file.size > 10 * 1024 * 1024) {
-        setErrors(prev => ({ ...prev, cvFile: 'حجم الملف يجب أن لا يتجاوز 10 ميجابايت' }))
+        setErrors(prev => ({ ...prev, cvFile: 'File size must not exceed 10 MB' }))
         return
       }
       
@@ -285,12 +276,12 @@ export default function AgentRequestPage() {
   const validateInsideIraqForm = (): boolean => {
     const newErrors: Record<string, string> = {}
     
-    if (!insideIraqForm.fullName.trim()) newErrors.fullName = 'الاسم الثلاثي مطلوب'
-    if (!insideIraqForm.phone.trim()) newErrors.phone = 'رقم الهاتف مطلوب'
-    if (!insideIraqForm.governorate) newErrors.governorate = 'المحافظة مطلوبة'
-    if (!insideIraqForm.district.trim()) newErrors.district = 'القضاء مطلوب'
-    if (!insideIraqForm.address.trim()) newErrors.address = 'العنوان مطلوب'
-    if (!insideIraqForm.cvFile) newErrors.cvFile = 'السيرة الذاتية مطلوبة'
+    if (!insideIraqForm.fullName.trim()) newErrors.fullName = 'Full name is required'
+    if (!insideIraqForm.phone.trim()) newErrors.phone = 'Phone number is required'
+    if (!insideIraqForm.governorate) newErrors.governorate = 'Governorate is required'
+    if (!insideIraqForm.district.trim()) newErrors.district = 'District is required'
+    if (!insideIraqForm.address.trim()) newErrors.address = 'Address is required'
+    if (!insideIraqForm.cvFile) newErrors.cvFile = 'CV is required'
     
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -299,12 +290,12 @@ export default function AgentRequestPage() {
   const validateOutsideIraqForm = (): boolean => {
     const newErrors: Record<string, string> = {}
     
-    if (!outsideIraqForm.country) newErrors.country = 'الدولة مطلوبة'
-    if (!outsideIraqForm.fullName.trim()) newErrors.fullName = 'الاسم الثلاثي مطلوب'
-    if (!outsideIraqForm.companyName.trim()) newErrors.companyName = 'اسم المكتب او الشركة مطلوب'
-    if (!outsideIraqForm.phone.trim()) newErrors.phone = 'رقم الهاتف مطلوب'
-    if (!outsideIraqForm.address.trim()) newErrors.address = 'العنوان التفصيلي مطلوب'
-    if (!outsideIraqForm.cvFile) newErrors.cvFile = 'السيرة الذاتية مطلوبة'
+    if (!outsideIraqForm.country) newErrors.country = 'Country is required'
+    if (!outsideIraqForm.fullName.trim()) newErrors.fullName = 'Full name is required'
+    if (!outsideIraqForm.companyName.trim()) newErrors.companyName = 'Office or company name is required'
+    if (!outsideIraqForm.phone.trim()) newErrors.phone = 'Phone number is required'
+    if (!outsideIraqForm.address.trim()) newErrors.address = 'Detailed address is required'
+    if (!outsideIraqForm.cvFile) newErrors.cvFile = 'CV is required'
     
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -314,20 +305,20 @@ export default function AgentRequestPage() {
     const newErrors: Partial<FormData> = {}
 
     if (step === 1) {
-      if (!formData.fullName.trim()) newErrors.fullName = 'الاسم مطلوب'
-      if (!formData.email.trim()) newErrors.email = 'البريد الإلكتروني مطلوب'
-      else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'بريد إلكتروني غير صالح'
-      if (!formData.phone.trim()) newErrors.phone = 'رقم الهاتف مطلوب'
+      if (!formData.fullName.trim()) newErrors.fullName = 'Name is required'
+      if (!formData.email.trim()) newErrors.email = 'Email is required'
+      else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Invalid email address'
+      if (!formData.phone.trim()) newErrors.phone = 'Phone number is required'
     }
 
     if (step === 2) {
-      if (!formData.country.trim()) newErrors.country = 'الدولة مطلوبة'
-      if (!formData.city.trim()) newErrors.city = 'المدينة مطلوبة'
+      if (!formData.country.trim()) newErrors.country = 'Country is required'
+      if (!formData.city.trim()) newErrors.city = 'City is required'
     }
 
     if (step === 3) {
-      if (!formData.businessType) newErrors.businessType = 'نوع العمل مطلوب'
-      if (!formData.experienceYears) newErrors.experienceYears = 'سنوات الخبرة مطلوبة'
+      if (!formData.businessType) newErrors.businessType = 'Business type is required'
+      if (!formData.experienceYears) newErrors.experienceYears = 'Years of experience is required'
     }
 
     setErrors(newErrors as Record<string, string>)
@@ -345,7 +336,6 @@ export default function AgentRequestPage() {
   }
 
   const handleSubmit = async () => {
-    // التحقق حسب المنطقة المختارة
     if (selectedRegion === 'inside') {
       if (!validateInsideIraqForm()) return
     } else if (selectedRegion === 'outside') {
@@ -355,7 +345,6 @@ export default function AgentRequestPage() {
     setIsSubmitting(true)
 
     try {
-      // إعداد البيانات للإرسال إلى API
       const requestData = {
         email: formData.email,
         region: selectedRegion as string,
@@ -370,7 +359,6 @@ export default function AgentRequestPage() {
         notes: selectedRegion === 'inside' ? insideIraqForm.notes : outsideIraqForm.notes,
       }
 
-      // إرسال الطلب إلى API
       await AgentRequestsAPI.create(requestData)
 
       setIsSubmitting(false)
@@ -378,16 +366,15 @@ export default function AgentRequestPage() {
     } catch (error) {
       console.error('Error submitting agent request:', error)
       setIsSubmitting(false)
-      alert('حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.')
+      alert('An error occurred while submitting the request. Please try again.')
     }
   }
 
-  // صفحة الشروط والأحكام
+  // Terms and conditions page
   if (!showRegionSelect && !showForm && !isSubmitted) {
     return (
       <main className="min-h-screen bg-gradient-to-br from-secondary-900 via-secondary-800 to-secondary-900 pt-24 pb-12">
         <div className="container mx-auto px-4">
-          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -395,13 +382,13 @@ export default function AgentRequestPage() {
           >
             <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-primary-500/20 border border-primary-500/30 text-primary-400 rounded-full text-sm font-medium mb-6">
               <FaFileContract className="text-lg" />
-              <span>شروط وأحكام الوكالة</span>
+              <span>Agency Terms and Conditions</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              طلب وكالة <span className="gradient-text">NineSoft</span>
+              <span className="gradient-text">NineSoft</span> Agency Request
             </h1>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              يرجى قراءة الشروط والأحكام بعناية قبل تقديم طلب الوكالة
+              Please read the terms and conditions carefully before submitting your agency request
             </p>
           </motion.div>
 
@@ -413,21 +400,20 @@ export default function AgentRequestPage() {
           >
             <div className="bg-secondary-800 rounded-3xl p-8 md:p-10 border border-secondary-700 shadow-2xl">
               
-              {/* حقل البريد الإلكتروني أولاً */}
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center">
                     <FaEnvelope className="text-xl text-primary-500" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">البريد الإلكتروني</h2>
-                    <p className="text-gray-500 text-sm">سيتم استخدامه للتواصل معك</p>
+                    <h2 className="text-xl font-bold text-white">Email Address</h2>
+                    <p className="text-gray-500 text-sm">Will be used to contact you</p>
                   </div>
                 </div>
 
                 <div className="bg-secondary-700/50 rounded-2xl p-6">
                   <label className="block text-gray-400 mb-2">
-                    عنوان البريد الإلكتروني <span className="text-red-500">*</span>
+                    Email Address <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -441,14 +427,13 @@ export default function AgentRequestPage() {
                 </div>
               </div>
 
-              {/* الشروط المطلوبة من الوكيل */}
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center">
                     <FaExclamationTriangle className="text-xl text-red-400" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">الشروط المطلوبة من الوكيل للحصول على وكالة شركة NineSoft</h2>
+                    <h2 className="text-xl font-bold text-white">Requirements for NineSoft Agency</h2>
                   </div>
                 </div>
 
@@ -470,14 +455,13 @@ export default function AgentRequestPage() {
                 </div>
               </div>
 
-              {/* تعهدات الشركة */}
               <div className="mb-10">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
                     <FaHandshake className="text-xl text-green-400" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">تتكفل الشركة بما يلي:</h2>
+                    <h2 className="text-xl font-bold text-white">The company commits to:</h2>
                   </div>
                 </div>
 
@@ -497,9 +481,8 @@ export default function AgentRequestPage() {
                 </div>
               </div>
 
-              {/* سؤال الموافقة */}
               <div className="bg-primary-500/10 border border-primary-500/30 rounded-2xl p-6 mb-8">
-                <h3 className="text-lg font-bold text-white mb-4">هل توافق على الشروط أعلاه؟ <span className="text-red-500">*</span></h3>
+                <h3 className="text-lg font-bold text-white mb-4">Do you agree to the above terms? <span className="text-red-500">*</span></h3>
                 
                 <div className="space-y-3">
                   <label className="flex items-center gap-4 p-4 bg-secondary-700/50 rounded-xl cursor-pointer hover:bg-secondary-700 transition-colors group">
@@ -515,7 +498,7 @@ export default function AgentRequestPage() {
                       onChange={() => setAgreedToTerms(true)}
                       className="hidden"
                     />
-                    <span className="text-white font-medium">أوافق على الشروط أعلاه</span>
+                    <span className="text-white font-medium">I agree to the above terms</span>
                   </label>
 
                   <label className="flex items-center gap-4 p-4 bg-secondary-700/50 rounded-xl cursor-pointer hover:bg-secondary-700 transition-colors group">
@@ -531,19 +514,18 @@ export default function AgentRequestPage() {
                       onChange={() => setAgreedToTerms(false)}
                       className="hidden"
                     />
-                    <span className="text-gray-400">لا أوافق</span>
+                    <span className="text-gray-400">I do not agree</span>
                   </label>
                 </div>
               </div>
 
-              {/* زر المتابعة */}
               <div className="flex justify-between items-center">
                 <Link
                   href="/"
                   className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
                 >
-                  <FaArrowRight />
-                  <span>العودة للرئيسية</span>
+                  <FaArrowLeft />
+                  <span>Back to Home</span>
                 </Link>
 
                 <button
@@ -555,8 +537,8 @@ export default function AgentRequestPage() {
                       : 'bg-secondary-700 text-gray-500 cursor-not-allowed'
                   }`}
                 >
-                  <span>التالي</span>
-                  <FaArrowLeft />
+                  <span>Next</span>
+                  <FaArrowRight />
                 </button>
               </div>
             </div>
@@ -566,12 +548,11 @@ export default function AgentRequestPage() {
     )
   }
 
-  // صفحة اختيار المنطقة
+  // Region selection page
   if (showRegionSelect && !showForm && !isSubmitted) {
     return (
       <main className="min-h-screen bg-gradient-to-br from-secondary-900 via-secondary-800 to-secondary-900 pt-24 pb-12">
         <div className="container mx-auto px-4">
-          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -579,13 +560,13 @@ export default function AgentRequestPage() {
           >
             <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-primary-500/20 border border-primary-500/30 text-primary-400 rounded-full text-sm font-medium mb-6">
               <FaMapMarkerAlt className="text-lg" />
-              <span>معلومات المتقدم</span>
+              <span>Applicant Information</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              طلب وكالة <span className="gradient-text">NineSoft</span>
+              <span className="gradient-text">NineSoft</span> Agency Request
             </h1>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              الرجاء ملئ الاستمارة التالية
+              Please fill out the following form
             </p>
           </motion.div>
 
@@ -597,20 +578,18 @@ export default function AgentRequestPage() {
           >
             <div className="bg-secondary-800 rounded-3xl p-8 md:p-10 border border-secondary-700 shadow-2xl">
               
-              {/* اختيار المنطقة */}
               <div className="mb-8">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center">
                     <FaGlobe className="text-xl text-primary-500" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">حدد منطقتك <span className="text-red-500">*</span></h2>
-                    <p className="text-gray-500 text-sm">اختر موقعك الجغرافي</p>
+                    <h2 className="text-xl font-bold text-white">Select your region <span className="text-red-500">*</span></h2>
+                    <p className="text-gray-500 text-sm">Choose your geographical location</p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4">
-                  {/* داخل العراق */}
                   <motion.button
                     type="button"
                     whileHover={{ scale: 1.02 }}
@@ -626,7 +605,6 @@ export default function AgentRequestPage() {
                       selectedRegion === 'inside' ? 'bg-primary-500' : 'bg-secondary-600'
                     }`}>
                       <svg viewBox="0 0 100 100" className="w-10 h-10">
-                        {/* شكل مبسط للعراق */}
                         <path
                           d="M30,20 L70,20 L80,40 L75,60 L60,80 L40,80 L25,60 L20,40 Z"
                           fill={selectedRegion === 'inside' ? '#fff' : '#9ca3af'}
@@ -636,9 +614,9 @@ export default function AgentRequestPage() {
                     <h3 className={`text-lg font-bold mb-2 ${
                       selectedRegion === 'inside' ? 'text-primary-400' : 'text-white'
                     }`}>
-                      داخل العراق
+                      Inside Iraq
                     </h3>
-                    <p className="text-gray-500 text-sm">للمتقدمين من داخل العراق</p>
+                    <p className="text-gray-500 text-sm">For applicants from inside Iraq</p>
                     {selectedRegion === 'inside' && (
                       <motion.div
                         initial={{ scale: 0 }}
@@ -650,7 +628,6 @@ export default function AgentRequestPage() {
                     )}
                   </motion.button>
 
-                  {/* خارج العراق */}
                   <motion.button
                     type="button"
                     whileHover={{ scale: 1.02 }}
@@ -672,9 +649,9 @@ export default function AgentRequestPage() {
                     <h3 className={`text-lg font-bold mb-2 ${
                       selectedRegion === 'outside' ? 'text-primary-400' : 'text-white'
                     }`}>
-                      خارج العراق
+                      Outside Iraq
                     </h3>
-                    <p className="text-gray-500 text-sm">للمتقدمين من خارج العراق</p>
+                    <p className="text-gray-500 text-sm">For applicants from outside Iraq</p>
                     {selectedRegion === 'outside' && (
                       <motion.div
                         initial={{ scale: 0 }}
@@ -688,14 +665,13 @@ export default function AgentRequestPage() {
                 </div>
               </div>
 
-              {/* أزرار التنقل */}
               <div className="flex justify-between items-center pt-6 border-t border-secondary-700">
                 <button
                   onClick={() => setShowRegionSelect(false)}
                   className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
                 >
-                  <FaArrowRight />
-                  <span>السابق</span>
+                  <FaArrowLeft />
+                  <span>Previous</span>
                 </button>
 
                 <button
@@ -707,8 +683,8 @@ export default function AgentRequestPage() {
                       : 'bg-secondary-700 text-gray-500 cursor-not-allowed'
                   }`}
                 >
-                  <span>التالي</span>
-                  <FaArrowLeft />
+                  <span>Next</span>
+                  <FaArrowRight />
                 </button>
               </div>
             </div>
@@ -738,29 +714,29 @@ export default function AgentRequestPage() {
               </motion.div>
 
               <h1 className="text-3xl font-bold text-white mb-4">
-                تم إرسال طلبك بنجاح!
+                Your request has been submitted successfully!
               </h1>
               <p className="text-gray-400 text-lg mb-8">
-                شكراً لاهتمامك بالانضمام كوكيل لشركة NineSoft. سيقوم فريقنا بمراجعة طلبك والتواصل معك خلال 24-48 ساعة.
+                Thank you for your interest in joining as a NineSoft agent. Our team will review your request and contact you within 24-48 hours.
               </p>
 
               <div className="bg-secondary-700/50 rounded-2xl p-6 mb-8">
-                <h3 className="text-white font-bold mb-4">ملخص الطلب:</h3>
-                <div className="grid grid-cols-2 gap-4 text-right">
+                <h3 className="text-white font-bold mb-4">Request Summary:</h3>
+                <div className="grid grid-cols-2 gap-4 text-left">
                   <div>
-                    <span className="text-gray-500 text-sm">الاسم:</span>
+                    <span className="text-gray-500 text-sm">Name:</span>
                     <p className="text-white">{selectedRegion === 'inside' ? insideIraqForm.fullName : outsideIraqForm.fullName}</p>
                   </div>
                   <div>
-                    <span className="text-gray-500 text-sm">البريد:</span>
+                    <span className="text-gray-500 text-sm">Email:</span>
                     <p className="text-white">{formData.email}</p>
                   </div>
                   <div>
-                    <span className="text-gray-500 text-sm">المنطقة:</span>
-                    <p className="text-white">{selectedRegion === 'inside' ? 'داخل العراق' : 'خارج العراق'}</p>
+                    <span className="text-gray-500 text-sm">Region:</span>
+                    <p className="text-white">{selectedRegion === 'inside' ? 'Inside Iraq' : 'Outside Iraq'}</p>
                   </div>
                   <div>
-                    <span className="text-gray-500 text-sm">{selectedRegion === 'inside' ? 'المحافظة:' : 'الدولة:'}</span>
+                    <span className="text-gray-500 text-sm">{selectedRegion === 'inside' ? 'Governorate:' : 'Country:'}</span>
                     <p className="text-white">{selectedRegion === 'inside' ? insideIraqForm.governorate : outsideIraqForm.country}</p>
                   </div>
                 </div>
@@ -770,8 +746,8 @@ export default function AgentRequestPage() {
                 href="/"
                 className="inline-flex items-center gap-3 btn-primary text-lg"
               >
-                <span>العودة للرئيسية</span>
-                <FaArrowLeft />
+                <span>Back to Home</span>
+                <FaArrowRight />
               </Link>
             </div>
           </motion.div>
@@ -783,7 +759,6 @@ export default function AgentRequestPage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-secondary-900 via-secondary-800 to-secondary-900 pt-24 pb-12">
       <div className="container mx-auto px-4">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -791,13 +766,13 @@ export default function AgentRequestPage() {
         >
           <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-primary-500/20 border border-primary-500/30 text-primary-400 rounded-full text-sm font-medium mb-6">
             <FaUser className="text-lg" />
-            <span>معلومات المتقدم {selectedRegion === 'inside' ? 'داخل العراق' : 'خارج العراق'}</span>
+            <span>Applicant Information - {selectedRegion === 'inside' ? 'Inside Iraq' : 'Outside Iraq'}</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            طلب وكالة <span className="gradient-text">NineSoft</span>
+            <span className="gradient-text">NineSoft</span> Agency Request
           </h1>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            يرجى ملئ كافة الحقول
+            Please fill in all fields
           </p>
         </motion.div>
 
@@ -809,7 +784,6 @@ export default function AgentRequestPage() {
         >
           <div className="bg-secondary-800 rounded-3xl p-8 md:p-10 border border-secondary-700 shadow-2xl">
             
-            {/* فورم داخل العراق */}
             {selectedRegion === 'inside' && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-6">
@@ -817,30 +791,28 @@ export default function AgentRequestPage() {
                     <FaUser className="text-xl text-primary-500" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">معلومات المتقدم داخل العراق</h2>
-                    <p className="text-gray-500 text-sm">يرجى ملئ كافة الحقول</p>
+                    <h2 className="text-xl font-bold text-white">Applicant Information Inside Iraq</h2>
+                    <p className="text-gray-500 text-sm">Please fill in all fields</p>
                   </div>
                 </div>
 
-                {/* الاسم الثلاثي */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    الاسم الثلاثي <span className="text-red-500">*</span>
+                    Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={insideIraqForm.fullName}
                     onChange={(e) => updateInsideIraqForm('fullName', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.fullName ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
-                    placeholder="أدخل اسمك الثلاثي"
+                    placeholder="Enter your full name"
                   />
                   {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
                 </div>
 
-                {/* رقم الهاتف */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    رقم الهاتف <span className="text-red-500">*</span>
+                    Phone Number <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="tel"
@@ -853,17 +825,16 @@ export default function AgentRequestPage() {
                   {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
                 </div>
 
-                {/* المحافظة */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    المحافظة <span className="text-red-500">*</span>
+                    Governorate <span className="text-red-500">*</span>
                   </label>
                   <select
                     value={insideIraqForm.governorate}
                     onChange={(e) => updateInsideIraqForm('governorate', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.governorate ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
                   >
-                    <option value="">اختر المحافظة</option>
+                    <option value="">Select Governorate</option>
                     {iraqiGovernorates.map((gov) => (
                       <option key={gov} value={gov}>{gov}</option>
                     ))}
@@ -871,43 +842,40 @@ export default function AgentRequestPage() {
                   {errors.governorate && <p className="text-red-500 text-sm mt-1">{errors.governorate}</p>}
                 </div>
 
-                {/* القضاء */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    القضاء <span className="text-red-500">*</span>
+                    District <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={insideIraqForm.district}
                     onChange={(e) => updateInsideIraqForm('district', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.district ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
-                    placeholder="أدخل اسم القضاء"
+                    placeholder="Enter district name"
                   />
                   {errors.district && <p className="text-red-500 text-sm mt-1">{errors.district}</p>}
                 </div>
 
-                {/* العنوان */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    العنوان <span className="text-red-500">*</span>
+                    Address <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={insideIraqForm.address}
                     onChange={(e) => updateInsideIraqForm('address', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.address ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
-                    placeholder="الحي، الشارع، أقرب نقطة دالة"
+                    placeholder="Neighborhood, street, nearest landmark"
                   />
                   {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
                 </div>
 
-                {/* السيرة الذاتية */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    السيرة الذاتية <span className="text-red-500">*</span>
+                    CV / Resume <span className="text-red-500">*</span>
                   </label>
                   <p className="text-gray-500 text-sm mb-3">
-                    يمكنك تحميل ملف واحد متوافق: PDF أو document. الحد الأقصى لحجم الملف: 10 MB
+                    You can upload one compatible file: PDF or document. Maximum file size: 10 MB
                   </p>
                   
                   {insideIraqForm.cvFileName ? (
@@ -929,8 +897,8 @@ export default function AgentRequestPage() {
                   ) : (
                     <label className={`flex flex-col items-center justify-center p-8 border-2 border-dashed ${errors.cvFile ? 'border-red-500' : 'border-secondary-600'} rounded-xl cursor-pointer hover:border-primary-500 hover:bg-secondary-700/50 transition-all`}>
                       <FaUpload className="text-3xl text-gray-500 mb-3" />
-                      <span className="text-gray-400 text-center">اضغط لرفع الملف أو اسحب وأفلت هنا</span>
-                      <span className="text-gray-500 text-sm mt-1">PDF, DOC, DOCX (حد أقصى 10MB)</span>
+                      <span className="text-gray-400 text-center">Click to upload file or drag and drop here</span>
+                      <span className="text-gray-500 text-sm mt-1">PDF, DOC, DOCX (max 10MB)</span>
                       <input
                         type="file"
                         accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -942,21 +910,19 @@ export default function AgentRequestPage() {
                   {errors.cvFile && <p className="text-red-500 text-sm mt-1">{errors.cvFile}</p>}
                 </div>
 
-                {/* الملاحظات */}
                 <div>
-                  <label className="block text-gray-400 mb-2">الملاحظات</label>
+                  <label className="block text-gray-400 mb-2">Notes</label>
                   <textarea
                     value={insideIraqForm.notes}
                     onChange={(e) => updateInsideIraqForm('notes', e.target.value)}
                     rows={4}
                     className="w-full bg-secondary-700 border border-secondary-600 rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all resize-none"
-                    placeholder="أي ملاحظات إضافية تود مشاركتها..."
+                    placeholder="Any additional notes you would like to share..."
                   />
                 </div>
               </div>
             )}
 
-            {/* فورم خارج العراق */}
             {selectedRegion === 'outside' && (
               <div className="space-y-6">
                 <div className="flex items-center gap-3 mb-6">
@@ -964,22 +930,21 @@ export default function AgentRequestPage() {
                     <FaGlobe className="text-xl text-primary-500" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">معلومات المتقدم خارج العراق</h2>
-                    <p className="text-gray-500 text-sm">يرجى ملئ كافة الحقول</p>
+                    <h2 className="text-xl font-bold text-white">Applicant Information Outside Iraq</h2>
+                    <p className="text-gray-500 text-sm">Please fill in all fields</p>
                   </div>
                 </div>
 
-                {/* الدولة */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    يرجى تحديد بلد مقدم الطلب <span className="text-red-500">*</span>
+                    Please select applicant's country <span className="text-red-500">*</span>
                   </label>
                   <select
                     value={outsideIraqForm.country}
                     onChange={(e) => updateOutsideIraqForm('country', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.country ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
                   >
-                    <option value="">اختر الدولة</option>
+                    <option value="">Select Country</option>
                     {countries.map((country) => (
                       <option key={country} value={country}>{country}</option>
                     ))}
@@ -987,40 +952,37 @@ export default function AgentRequestPage() {
                   {errors.country && <p className="text-red-500 text-sm mt-1">{errors.country}</p>}
                 </div>
 
-                {/* الاسم الثلاثي */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    الاسم الثلاثي <span className="text-red-500">*</span>
+                    Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={outsideIraqForm.fullName}
                     onChange={(e) => updateOutsideIraqForm('fullName', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.fullName ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
-                    placeholder="أدخل اسمك الثلاثي"
+                    placeholder="Enter your full name"
                   />
                   {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
                 </div>
 
-                {/* اسم المكتب او الشركة */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    اسم المكتب او الشركة <span className="text-red-500">*</span>
+                    Office or Company Name <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={outsideIraqForm.companyName}
                     onChange={(e) => updateOutsideIraqForm('companyName', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.companyName ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
-                    placeholder="أدخل اسم المكتب او الشركة"
+                    placeholder="Enter office or company name"
                   />
                   {errors.companyName && <p className="text-red-500 text-sm mt-1">{errors.companyName}</p>}
                 </div>
 
-                {/* رقم الهاتف مسبوقا بمفتاح البلد */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    رقم الهاتف مسبوقاً بمفتاح البلد <span className="text-red-500">*</span>
+                    Phone Number with Country Code <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="tel"
@@ -1033,28 +995,26 @@ export default function AgentRequestPage() {
                   {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
                 </div>
 
-                {/* العنوان التفصيلي */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    العنوان التفصيلي <span className="text-red-500">*</span>
+                    Detailed Address <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={outsideIraqForm.address}
                     onChange={(e) => updateOutsideIraqForm('address', e.target.value)}
                     className={`w-full bg-secondary-700 border ${errors.address ? 'border-red-500' : 'border-secondary-600'} rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all`}
-                    placeholder="المدينة، الحي، الشارع، رقم المبنى"
+                    placeholder="City, neighborhood, street, building number"
                   />
                   {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
                 </div>
 
-                {/* السيرة الذاتية */}
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    السيرة الذاتية <span className="text-red-500">*</span>
+                    CV / Resume <span className="text-red-500">*</span>
                   </label>
                   <p className="text-gray-500 text-sm mb-3">
-                    يمكنك تحميل ملف واحد متوافق: PDF أو document. الحد الأقصى لحجم الملف: 10 MB
+                    You can upload one compatible file: PDF or document. Maximum file size: 10 MB
                   </p>
                   
                   {outsideIraqForm.cvFileName ? (
@@ -1076,8 +1036,8 @@ export default function AgentRequestPage() {
                   ) : (
                     <label className={`flex flex-col items-center justify-center p-8 border-2 border-dashed ${errors.cvFile ? 'border-red-500' : 'border-secondary-600'} rounded-xl cursor-pointer hover:border-primary-500 hover:bg-secondary-700/50 transition-all`}>
                       <FaUpload className="text-3xl text-gray-500 mb-3" />
-                      <span className="text-gray-400 text-center">اضغط لرفع الملف أو اسحب وأفلت هنا</span>
-                      <span className="text-gray-500 text-sm mt-1">PDF, DOC, DOCX (حد أقصى 10MB)</span>
+                      <span className="text-gray-400 text-center">Click to upload file or drag and drop here</span>
+                      <span className="text-gray-500 text-sm mt-1">PDF, DOC, DOCX (max 10MB)</span>
                       <input
                         type="file"
                         accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -1089,28 +1049,26 @@ export default function AgentRequestPage() {
                   {errors.cvFile && <p className="text-red-500 text-sm mt-1">{errors.cvFile}</p>}
                 </div>
 
-                {/* الملاحظات */}
                 <div>
-                  <label className="block text-gray-400 mb-2">الملاحظات</label>
+                  <label className="block text-gray-400 mb-2">Notes</label>
                   <textarea
                     value={outsideIraqForm.notes}
                     onChange={(e) => updateOutsideIraqForm('notes', e.target.value)}
                     rows={4}
                     className="w-full bg-secondary-700 border border-secondary-600 rounded-xl px-4 py-3 text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all resize-none"
-                    placeholder="أي ملاحظات إضافية تود مشاركتها..."
+                    placeholder="Any additional notes you would like to share..."
                   />
                 </div>
               </div>
             )}
 
-            {/* أزرار التنقل */}
             <div className="flex justify-between items-center pt-8 mt-8 border-t border-secondary-700">
               <button
                 onClick={() => setShowForm(false)}
                 className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
               >
-                <FaArrowRight />
-                <span>السابق</span>
+                <FaArrowLeft />
+                <span>Previous</span>
               </button>
 
               <button
@@ -1121,19 +1079,18 @@ export default function AgentRequestPage() {
                 {isSubmitting ? (
                   <>
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>جاري الإرسال...</span>
+                    <span>Submitting...</span>
                   </>
                 ) : (
                   <>
                     <FaCheckCircle />
-                    <span>إرسال الطلب</span>
+                    <span>Submit Request</span>
                   </>
                 )}
               </button>
             </div>
           </div>
 
-          {/* Info Box */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1142,32 +1099,32 @@ export default function AgentRequestPage() {
           >
             <h3 className="text-primary-400 font-bold mb-3 flex items-center gap-2">
               <HiSparkles />
-              مميزات الانضمام كوكيل
+              Benefits of Joining as an Agent
             </h3>
             <ul className="grid md:grid-cols-2 gap-3 text-gray-400">
               <li className="flex items-center gap-2">
                 <FaCheckCircle className="text-primary-500" />
-                <span>أسعار خاصة للوكلاء</span>
+                <span>Special prices for agents</span>
               </li>
               <li className="flex items-center gap-2">
                 <FaCheckCircle className="text-primary-500" />
-                <span>دعم فني متخصص</span>
+                <span>Specialized technical support</span>
               </li>
               <li className="flex items-center gap-2">
                 <FaCheckCircle className="text-primary-500" />
-                <span>تدريب مجاني على المنتجات</span>
+                <span>Free product training</span>
               </li>
               <li className="flex items-center gap-2">
                 <FaCheckCircle className="text-primary-500" />
-                <span>مواد تسويقية جاهزة</span>
+                <span>Ready marketing materials</span>
               </li>
               <li className="flex items-center gap-2">
                 <FaCheckCircle className="text-primary-500" />
-                <span>عمولات مجزية</span>
+                <span>Generous commissions</span>
               </li>
               <li className="flex items-center gap-2">
                 <FaCheckCircle className="text-primary-500" />
-                <span>حماية المنطقة الجغرافية</span>
+                <span>Geographic area protection</span>
               </li>
             </ul>
           </motion.div>

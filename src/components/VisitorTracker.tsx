@@ -133,7 +133,7 @@ export default function VisitorTracker() {
     // تحديث المدة عند مغادرة الصفحة
     window.addEventListener('beforeunload', updateDuration)
     
-    // تحديث المدة بشكل دوري كل 30 ثانية
+    // تحديث المدة بشكل دوري كل 60 ثانية (بدلاً من 30 لتقليل الضغط)
     const interval = setInterval(async () => {
       if (visitIdRef.current) {
         const duration = Math.round((Date.now() - startTimeRef.current) / 1000)
@@ -143,7 +143,7 @@ export default function VisitorTracker() {
           console.error('Error updating visit duration:', error)
         }
       }
-    }, 30000)
+    }, 60000)
 
     return () => {
       updateDuration()

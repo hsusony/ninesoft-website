@@ -3,25 +3,27 @@
 import Link from 'next/link'
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaWhatsapp, FaEnvelope, FaPhone, FaMapMarkerAlt, FaTelegram, FaYoutube, FaArrowUp, FaHeart } from 'react-icons/fa'
 import { HiSparkles } from 'react-icons/hi'
+import { useLanguage } from '@/lib/LanguageContext'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
+  const { t, language } = useLanguage()
 
   const quickLinks = [
-    { href: '/', label: 'الرئيسية' },
-    { href: '/about', label: 'من نحن' },
-    { href: '/services', label: 'خدماتنا' },
-    { href: '/store', label: 'المتجر' },
-    { href: '/portfolio', label: 'أعمالنا' },
-    { href: '/contact', label: 'تواصل معنا' },
+    { href: '/', label: t.nav.home },
+    { href: '/about', label: t.nav.about },
+    { href: '/services', label: t.nav.services },
+    { href: 'https://nine-soft.com/shop', label: t.nav.store, external: true },
+    { href: '/portfolio', label: t.nav.portfolio },
+    { href: '/contact', label: t.nav.contact },
   ]
 
   const services = [
-    { href: '/store', label: 'نظام حساباتي ERP' },
-    { href: '/store', label: 'تطبيق المندوبين' },
-    { href: '/store', label: 'برنامج المطاعم والكافيهات' },
-    { href: '/store', label: 'نظام الارشفة الالكترونية' },
-    { href: '/services', label: 'تصميم المواقع والمتاجر' },
+    { href: 'https://nine-soft.com/shop', label: t.footer.erpSystem, external: true },
+    { href: 'https://nine-soft.com/shop', label: t.footer.delegatesApp, external: true },
+    { href: 'https://nine-soft.com/shop', label: t.footer.restaurantSystem, external: true },
+    { href: 'https://nine-soft.com/shop', label: t.footer.archiveSystem, external: true },
+    { href: '/services', label: t.footer.websiteDesign },
   ]
 
   const socialLinks = [
@@ -63,11 +65,11 @@ const Footer = () => {
                 <h3 className="font-bold text-2xl">
                   NINE<span className="text-primary-500">SOFT</span>
                 </h3>
-                <span className="text-sm text-gray-400">حلول برمجية متكاملة</span>
+                <span className="text-sm text-gray-400">{t.header.slogan}</span>
               </div>
             </div>
             <p className="text-gray-400 leading-relaxed mb-6">
-              شركة عراقية متخصصة في تقديم أفضل الحلول البرمجية والتقنية. نساعدك في إدارة تجارتك من شاشة واحدة.
+              {t.footer.description}
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social, index) => (
@@ -89,18 +91,30 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-bold mb-6 flex items-center gap-2">
               <span className="w-8 h-1 bg-gradient-to-r from-primary-500 to-primary-600 rounded-full"></span>
-              روابط سريعة
+              {t.footer.quickLinks}
             </h4>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-400 hover:text-primary-500 transition-all duration-300 flex items-center gap-3 group"
-                  >
-                    <span className="w-2 h-2 bg-primary-500/50 rounded-full group-hover:bg-primary-500 transition-colors"></span>
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-400 hover:text-primary-500 transition-all duration-300 flex items-center gap-3 group"
+                    >
+                      <span className="w-2 h-2 bg-primary-500/50 rounded-full group-hover:bg-primary-500 transition-colors"></span>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-gray-400 hover:text-primary-500 transition-all duration-300 flex items-center gap-3 group"
+                    >
+                      <span className="w-2 h-2 bg-primary-500/50 rounded-full group-hover:bg-primary-500 transition-colors"></span>
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -110,18 +124,30 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-bold mb-6 flex items-center gap-2">
               <span className="w-8 h-1 bg-gradient-to-r from-primary-500 to-primary-600 rounded-full"></span>
-              خدماتنا
+              {t.footer.ourServices}
             </h4>
             <ul className="space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
-                  <Link
-                    href={service.href}
-                    className="text-gray-400 hover:text-primary-500 transition-all duration-300 flex items-center gap-3 group"
-                  >
-                    <span className="w-2 h-2 bg-primary-500/50 rounded-full group-hover:bg-primary-500 transition-colors"></span>
-                    {service.label}
-                  </Link>
+                  {service.external ? (
+                    <a
+                      href={service.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-400 hover:text-primary-500 transition-all duration-300 flex items-center gap-3 group"
+                    >
+                      <span className="w-2 h-2 bg-primary-500/50 rounded-full group-hover:bg-primary-500 transition-colors"></span>
+                      {service.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={service.href}
+                      className="text-gray-400 hover:text-primary-500 transition-all duration-300 flex items-center gap-3 group"
+                    >
+                      <span className="w-2 h-2 bg-primary-500/50 rounded-full group-hover:bg-primary-500 transition-colors"></span>
+                      {service.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -131,14 +157,14 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-bold mb-6 flex items-center gap-2">
               <span className="w-8 h-1 bg-gradient-to-r from-primary-500 to-primary-600 rounded-full"></span>
-              تواصل معنا
+              {t.footer.contactUs}
             </h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-4 group">
                 <div className="w-10 h-10 bg-secondary-800 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-primary-500 transition-colors">
                   <FaMapMarkerAlt className="text-primary-500 group-hover:text-white transition-colors" />
                 </div>
-                <span className="text-gray-400 pt-2">العراق - بغداد - شارع الصناعة - مجمع الحارث</span>
+                <span className="text-gray-400 pt-2">{t.contact.addressText}</span>
               </li>
               <li className="flex items-center gap-4 group">
                 <div className="w-10 h-10 bg-secondary-800 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-primary-500 transition-colors">
@@ -202,15 +228,15 @@ const Footer = () => {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-gray-400 text-sm">
             <p className="flex items-center gap-2">
-              © {currentYear} NineSoft. جميع الحقوق محفوظة.
+              © {currentYear} NineSoft. {t.footer.copyright}.
               <FaHeart className="text-primary-500 text-xs" />
             </p>
             <div className="flex gap-6">
               <Link href="/privacy" className="hover:text-primary-500 transition-colors">
-                سياسة الخصوصية
+                {language === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
               </Link>
               <Link href="/terms" className="hover:text-primary-500 transition-colors">
-                الشروط والأحكام
+                {language === 'ar' ? 'الشروط والأحكام' : 'Terms & Conditions'}
               </Link>
             </div>
           </div>

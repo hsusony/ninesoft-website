@@ -2,39 +2,42 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { FaUsers, FaRocket, FaAward, FaStar, FaLightbulb, FaSync, FaFeather, FaChartLine, FaArrowLeft, FaEye, FaTrophy, FaStore, FaCheckCircle, FaGlobe } from 'react-icons/fa'
+import { FaUsers, FaRocket, FaAward, FaStar, FaLightbulb, FaSync, FaFeather, FaChartLine, FaArrowRight, FaEye, FaTrophy, FaStore, FaCheckCircle, FaGlobe } from 'react-icons/fa'
 import { HiSparkles, HiOfficeBuilding } from 'react-icons/hi'
+import { useLanguage } from '@/lib/LanguageContext'
 
 export default function AboutPage() {
+  const { t } = useLanguage()
+  
   const values = [
     { 
       icon: FaLightbulb, 
-      title: 'الابتكار', 
-      desc: 'نحاول دائمًا ابتكار أفضل الحلول التقنية التي تساعدنا في تقديم أفضل تجربة لعملائنا.',
+      title: t.about.innovation, 
+      desc: t.about.innovationDesc,
       color: 'from-yellow-500 to-orange-500',
       bgColor: 'bg-yellow-100'
     },
     { 
       icon: FaSync, 
-      title: 'التطوير', 
-      desc: 'نسعى في شركتنا إلى مواكبة التطور التقني الحاصل في المنطقة، ونتميز بالتطوير المستمر للمنصة وإطلاق خصائص جديدة بشكل دوري.',
+      title: t.about.developmentValue, 
+      desc: t.about.developmentDesc,
       color: 'from-blue-500 to-cyan-500',
       bgColor: 'bg-blue-100'
     },
     { 
       icon: FaFeather, 
-      title: 'السلاسة', 
-      desc: 'هدفنا في ناين سوفت دائمًا أن نوفر تجربة سلسة وسهلة لتجارنا وعملائهم.',
+      title: t.about.smoothness, 
+      desc: t.about.smoothnessDesc,
       color: 'from-green-500 to-emerald-500',
       bgColor: 'bg-green-100'
     },
   ]
 
   const milestones = [
-    { year: '2010', title: 'تأسيس الشركة', desc: 'بدأنا رحلتنا لمساعدة تجار التجزئة', icon: FaRocket },
-    { year: '2015', title: 'توسع الخدمات', desc: 'إطلاق منصة إدارة متكاملة', icon: FaChartLine },
-    { year: '2020', title: 'نمو مستمر', desc: 'الوصول لأكثر من 2000 تاجر', icon: FaUsers },
-    { year: '2025', title: '+5000 تاجر', desc: 'خدمة جميع محافظات العراق', icon: FaTrophy },
+    { year: '2010', title: t.about.companyFounded, desc: t.about.foundedDesc, icon: FaRocket },
+    { year: '2015', title: t.about.servicesExpansion, desc: t.about.expansionDesc, icon: FaChartLine },
+    { year: '2020', title: t.about.continuousGrowth, desc: t.about.growthDesc, icon: FaUsers },
+    { year: '2025', title: t.about.merchants5000, desc: t.about.merchants5000Desc, icon: FaTrophy },
   ]
 
   return (
@@ -59,28 +62,28 @@ export default function AboutPage() {
           >
             <span className="section-badge-dark">
               <HiOfficeBuilding className="text-lg" />
-              من نحن
+              {t.about.title}
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8">
-              نحن <span className="gradient-text text-glow">NineSoft</span>
+              {t.about.weAre} <span className="gradient-text text-glow">NineSoft</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-400 leading-relaxed mb-10">
-              الشريك التقني المتكامل لتجار التجزئة في العراق. نقدم جميع الحلول التقنية التي تسهل إدارة التجارة باحترافية وسلاسة.
+              {t.about.heroDesc}
             </p>
             
             {/* Quick Stats */}
             <div className="flex flex-wrap justify-center gap-6 mt-12">
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl px-8 py-4">
                 <div className="text-3xl font-bold text-primary-400">+5000</div>
-                <div className="text-gray-400">تاجر تجزئة</div>
+                <div className="text-gray-400">{t.about.retailMerchants}</div>
               </div>
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl px-8 py-4">
                 <div className="text-3xl font-bold text-primary-400">+15</div>
-                <div className="text-gray-400">سنة خبرة</div>
+                <div className="text-gray-400">{t.about.yearsExperience}</div>
               </div>
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl px-8 py-4">
                 <div className="text-3xl font-bold text-primary-400">18</div>
-                <div className="text-gray-400">محافظة</div>
+                <div className="text-gray-400">{t.about.provinces}</div>
               </div>
             </div>
           </motion.div>
@@ -100,22 +103,22 @@ export default function AboutPage() {
             >
               <span className="section-badge">
                 <FaRocket className="text-sm" />
-                البداية
+                {t.about.theBeginning}
               </span>
               <h2 className="text-4xl md:text-5xl font-bold text-secondary-800 mb-8">
-                رحلة النجاح منذ
+                {t.about.successJourney}
                 <span className="gradient-text"> 2010</span>
               </h2>
               <p className="text-lg text-secondary-600 leading-relaxed mb-6">
-                بدأت شركتنا رحلتها عام 2010 بهدف واضح ومهمة محددة وهي مساعدة تاجر التجزئة، لتكون الشريك التقني المتكامل الذي يقدم جميع الحلول التقنية التي تسهل عليه إدارة تجارته.
+                {t.about.storyPart1}
               </p>
               <p className="text-lg text-secondary-600 leading-relaxed mb-8">
-                واليوم نقدم خدماتنا إلى أكثر من <span className="text-primary-500 font-bold text-xl">5000 تاجر تجزئة</span> في جميع محافظات العراق العزيز.
+                {t.about.storyPart2} <span className="text-primary-500 font-bold text-xl">5000 {t.about.storyPart3}</span> {t.about.storyPart4}
               </p>
               
               {/* Key Points */}
               <div className="space-y-4 mb-8">
-                {['منصة إدارة متكاملة', 'دعم فني متواصل 24/7', 'تحديثات وتطويرات مستمرة'].map((point, i) => (
+                {[t.about.integratedPlatform, t.about.support247, t.about.continuousUpdates].map((point, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <div className="w-6 h-6 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center">
                       <FaCheckCircle className="text-white text-xs" />
@@ -127,7 +130,7 @@ export default function AboutPage() {
               
               <div className="bg-gradient-to-r from-primary-500 to-primary-600 p-6 rounded-2xl shadow-xl shadow-primary-500/20">
                 <p className="text-white font-semibold text-lg">
-                  🎯 نمكّن تاجر التجزئة من إدارة تجارته من شاشة واحدة.
+                  🎯 {t.about.missionStatement}
                 </p>
               </div>
             </motion.div>
@@ -142,21 +145,21 @@ export default function AboutPage() {
                 <div className="space-y-6">
                   <div className="bg-gradient-to-br from-primary-500 to-primary-600 rounded-[2rem] p-10 text-white shadow-2xl shadow-primary-500/30 transform hover:-translate-y-2 transition-transform duration-300">
                     <div className="text-6xl font-bold mb-3">+5000</div>
-                    <div className="text-lg opacity-90">تاجر تجزئة</div>
+                    <div className="text-lg opacity-90">{t.about.retailMerchants}</div>
                   </div>
                   <div className="bg-white rounded-[2rem] p-10 shadow-xl border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
                     <div className="text-6xl font-bold text-primary-500 mb-3">18</div>
-                    <div className="text-secondary-600 text-lg">محافظة عراقية</div>
+                    <div className="text-secondary-600 text-lg">{t.about.iraqiProvince}</div>
                   </div>
                 </div>
                 <div className="space-y-6 mt-12">
                   <div className="bg-white rounded-[2rem] p-10 shadow-xl border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
                     <div className="text-6xl font-bold text-primary-500 mb-3">+15</div>
-                    <div className="text-secondary-600 text-lg">سنة خبرة</div>
+                    <div className="text-secondary-600 text-lg">{t.about.yearsExperience}</div>
                   </div>
                   <div className="bg-gradient-to-br from-secondary-800 to-secondary-900 rounded-[2rem] p-10 text-white shadow-2xl transform hover:-translate-y-2 transition-transform duration-300">
                     <div className="text-6xl font-bold mb-3">24/7</div>
-                    <div className="text-lg opacity-90">دعم فني</div>
+                    <div className="text-lg opacity-90">{t.hero.support}</div>
                   </div>
                 </div>
               </div>
@@ -192,11 +195,11 @@ export default function AboutPage() {
             </div>
             <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/20 text-white rounded-full text-sm font-semibold mb-6 backdrop-blur-sm">
               <HiSparkles />
-              إنجازاتنا
+              {t.about.ourJourney}
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">نمكّن تاجر التجزئة</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{t.about.missionStatement}</h2>
             <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto">
-              من إدارة تجارته من شاشة واحدة بكل سهولة واحترافية
+              {t.about.heroDesc}
             </p>
           </motion.div>
         </div>
@@ -217,9 +220,9 @@ export default function AboutPage() {
               <div className="w-28 h-28 bg-gradient-to-br from-primary-500 to-primary-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl shadow-primary-500/30 group-hover:scale-110 transition-transform duration-300">
                 <FaEye className="text-5xl text-white" />
               </div>
-              <h3 className="text-3xl font-bold text-secondary-800 mb-6">رؤيتنا</h3>
+              <h3 className="text-3xl font-bold text-secondary-800 mb-6">{t.about.vision}</h3>
               <p className="text-secondary-600 text-xl leading-relaxed">
-                أن نكون خيارك الأول لإدارة نشاطك التجاري باحترافية وسلاسة.
+                {t.about.visionText}
               </p>
             </motion.div>
 
@@ -232,9 +235,9 @@ export default function AboutPage() {
               <div className="w-28 h-28 bg-gradient-to-br from-primary-500 to-primary-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl shadow-primary-500/30 group-hover:scale-110 transition-transform duration-300">
                 <FaStore className="text-5xl text-white" />
               </div>
-              <h3 className="text-3xl font-bold text-white mb-6">مهمتنا</h3>
+              <h3 className="text-3xl font-bold text-white mb-6">{t.about.mission}</h3>
               <p className="text-gray-400 text-xl leading-relaxed">
-                مساعدة تاجر التجزئة من خلال تقديم جميع الحلول التقنية التي تسهل عليه إدارة تجارته.
+                {t.about.missionText}
               </p>
             </motion.div>
           </div>
@@ -252,11 +255,11 @@ export default function AboutPage() {
           >
             <span className="section-badge">
               <HiSparkles className="text-sm" />
-              قيمنا
+              {t.about.values}
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-secondary-800 mb-6">ما يميزنا</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-secondary-800 mb-6">{t.about.values}</h2>
             <p className="text-xl text-secondary-500 max-w-2xl mx-auto">
-              نؤمن بمجموعة من القيم التي توجه عملنا وتشكل ثقافتنا
+              {t.about.valuesSubtitle}
             </p>
           </motion.div>
 
@@ -292,9 +295,9 @@ export default function AboutPage() {
           >
             <span className="section-badge">
               <FaChartLine className="text-sm" />
-              رحلتنا
+              {t.about.ourJourney}
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-secondary-800 mb-6">محطات النجاح</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-secondary-800 mb-6">{t.about.milestones}</h2>
           </motion.div>
 
           <div className="max-w-5xl mx-auto">
@@ -344,14 +347,14 @@ export default function AboutPage() {
           >
             <span className="section-badge-dark">
               <FaGlobe className="text-sm" />
-              تغطيتنا
+              {t.about.coverage}
             </span>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">في جميع محافظات العراق 🇮🇶</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{t.about.allIraqProvinces} 🇮🇶</h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-16">
-              نفخر بخدمة أكثر من 5000 تاجر تجزئة في جميع أنحاء العراق العزيز
+              {t.about.coverageDesc}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-              {['بغداد', 'البصرة', 'الموصل', 'أربيل', 'النجف', 'كربلاء', 'الأنبار', 'ديالى', 'السليمانية', 'دهوك', 'كركوك', 'بابل'].map((city, index) => (
+              {t.about.cities.map((city, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -389,16 +392,16 @@ export default function AboutPage() {
             <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mx-auto mb-8 backdrop-blur-sm">
               <HiSparkles className="text-4xl text-white" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">جاهز لتطوير تجارتك؟</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{t.about.readyToGrow}</h2>
             <p className="text-xl text-white/90 max-w-2xl mx-auto mb-10">
-              انضم إلى أكثر من 5000 تاجر يستخدمون حلولنا لإدارة تجارتهم بنجاح
+              {t.about.readyToGrowDesc}
             </p>
             <Link 
               href="/contact" 
               className="inline-flex items-center gap-3 bg-white text-primary-600 font-bold py-4 px-10 rounded-2xl hover:bg-gray-100 transition-all duration-300 shadow-2xl text-lg group"
             >
-              تواصل معنا الآن
-              <FaArrowLeft className="group-hover:-translate-x-2 transition-transform" />
+              {t.about.contactNow}
+              <FaArrowRight className="group-hover:translate-x-2 transition-transform" />
             </Link>
           </motion.div>
         </div>
