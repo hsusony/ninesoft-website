@@ -14,7 +14,8 @@ export async function PUT(
       where: { id: parseInt(id) },
       data: {
         duration: body.duration,
-      }
+      },
+      select: { id: true, duration: true } // مسار عام: لا نعيد بيانات الزائر
     });
     
     return NextResponse.json(visit);
