@@ -29,9 +29,10 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json().catch(() => null);
 
-    if (!isText(body?.customerName) || !isText(body?.customerEmail) || !isText(body?.customerPhone)) {
-      return badRequest('الاسم والبريد ورقم الهاتف مطلوبة');
+    if (!isText(body?.customerName) || !isText(body?.customerPhone)) {
+      return badRequest('الاسم ورقم الهاتف مطلوبان');
     }
+    const customerEmail = isText(body.customerEmail) ? body.customerEmail.trim() : ''; // اختياري
 
     const requested: { productId: number; quantity: number }[] = Array.isArray(body.items) ? body.items : [];
     const validItems = requested.length > 0 && requested.every((item) =>
@@ -56,27 +57,28 @@ export async function POST(request: NextRequest) {
     const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     const order = await prisma.$transaction(async (tx) => {
-      const customer = await tx.customer.upsert({
-        where: { email: body.customerEmail },
+      // سجل العميل يعتمد على البريد، فالطلب بدون بريد يُحفظ بدون ربط
+      const customer = customerEmail ? await tx.customer.upsert({
+        where: { email: customerEmail },
         create: {
           name: body.customerName,
-          email: body.customerEmail,
+          email: customerEmail,
           phone: body.customerPhone,
           ordersCount: 1,
           totalSpent: total,
         },
         update: { ordersCount: { increment: 1 }, totalSpent: { increment: total } }
-      });
+      }) : null;
 
       // لا نعيد سجل العميل في الرد لأن هذا المسار عام
       return tx.order.create({
         data: {
           customerName: body.customerName,
-          customerEmail: body.customerEmail,
+          customerEmail,
           customerPhone: body.customerPhone,
           total,
           notes: isText(body.notes) ? body.notes : null,
-          customerId: customer.id,
+          customerId: customer?.id,
           items: { create: items }
         },
         include: { items: true }
