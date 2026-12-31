@@ -176,8 +176,7 @@ export const OrdersAPI = {
     customerName: string;
     customerEmail: string;
     customerPhone: string;
-    total: number;
-    items: { productId: number; productName: string; quantity: number; price: number }[];
+    items: { productId: number; quantity: number }[]; // السيرفر يحسب الأسعار
     notes?: string;
   }): Promise<Order> => {
     const res = await fetch(`${API_BASE}/orders`, {

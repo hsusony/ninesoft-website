@@ -964,6 +964,7 @@ export default function AdminPage() {
                       <tr>
                         <th className="text-right py-4 px-6 text-gray-500 font-medium">رقم الطلب</th>
                         <th className="text-right py-4 px-6 text-gray-500 font-medium">العميل</th>
+                        <th className="text-right py-4 px-6 text-gray-500 font-medium">المنتجات</th>
                         <th className="text-right py-4 px-6 text-gray-500 font-medium">المبلغ</th>
                         <th className="text-right py-4 px-6 text-gray-500 font-medium">الحالة</th>
                         <th className="text-right py-4 px-6 text-gray-500 font-medium">التاريخ</th>
@@ -977,6 +978,13 @@ export default function AdminPage() {
                           <td className="py-4 px-6">
                             <p className="font-semibold">{order.customerName}</p>
                             <p className="text-sm text-gray-500">{order.customerPhone}</p>
+                            {order.customerEmail && <p className="text-sm text-gray-500">{order.customerEmail}</p>}
+                          </td>
+                          <td className="py-4 px-6">
+                            {order.items.map((item) => (
+                              <p key={item.id}>{item.productName} × {item.quantity}</p>
+                            ))}
+                            {order.notes && <p className="text-sm text-gray-500 whitespace-pre-line mt-1">{order.notes}</p>}
                           </td>
                           <td className="py-4 px-6 font-bold text-primary-500">{order.total.toLocaleString()} ع.د</td>
                           <td className="py-4 px-6">

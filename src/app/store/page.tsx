@@ -10,7 +10,7 @@ import {
   FaDesktop, FaMobileAlt, FaCloud, FaDatabase, FaCogs, FaChartLine
 } from 'react-icons/fa'
 import { HiSparkles, HiLightningBolt, HiShieldCheck, HiCube } from 'react-icons/hi'
-import { adminStore, Product } from '@/lib/adminStore'
+import { OrdersAPI, Product, ProductsAPI } from '@/lib/dbApi'
 import { useLanguage } from '@/lib/LanguageContext'
 
 // Category icons mapping by key
@@ -175,39 +175,37 @@ const OrderModal = ({
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!product || isSubmitting) return
     setIsSubmitting(true)
+    setError('')
 
-    // إضافة الطلب
-    if (product) {
-      adminStore.addOrder({
+    try {
+      await OrdersAPI.create({
         customerName: formData.name,
         customerEmail: formData.email,
         customerPhone: formData.phone,
-        products: [{
-          productId: product.id,
-          productName: product.name,
-          quantity: 1,
-          price: product.price
-        }],
-        total: product.price,
-        status: 'new',
-        notes: formData.notes || `الشركة: ${formData.company}`
+        items: [{ productId: product.id, quantity: 1 }],
+        notes: [formData.company && `الشركة: ${formData.company}`, formData.notes].filter(Boolean).join('\n')
       })
+    } catch (error) {
+      console.error('Error sending order:', error)
+      setError('تعذر إرسال الطلب. حاول مرة أخرى أو اتصل بنا.')
+      setIsSubmitting(false)
+      return
     }
 
+    setIsSubmitting(false)
+    setIsSuccess(true)
     setTimeout(() => {
-      setIsSubmitting(false)
-      setIsSuccess(true)
-      setTimeout(() => {
-        onClose()
-        setStep(1)
-        setIsSuccess(false)
-        setFormData({ name: '', email: '', phone: '', company: '', notes: '' })
-      }, 2000)
-    }, 1500)
+      onClose()
+      setStep(1)
+      setIsSuccess(false)
+      setFormData({ name: '', email: '', phone: '', company: '', notes: '' })
+    }, 2000)
   }
 
   if (!isOpen || !product) return null
@@ -393,6 +391,10 @@ const OrderModal = ({
                       />
                     </div>
                   </div>
+
+                  {error && (
+                    <p role="alert" className="mt-4 text-sm text-red-400">{error}</p>
+                  )}
                   
                   <div className="flex gap-4 mt-6">
                     <button
@@ -635,6 +637,7 @@ const ProductCard = ({
 export default function StorePage() {
   const { t, dir } = useLanguage()
   const [products, setProducts] = useState<Product[]>([])
+  const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error'>('loading')
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([])
   const [categories, setCategories] = useState<string[]>([t.store.all])
   const [selectedCategory, setSelectedCategory] = useState(t.store.all)
@@ -645,13 +648,21 @@ export default function StorePage() {
   const [orderProduct, setOrderProduct] = useState<Product | null>(null)
 
   useEffect(() => {
-    const allProducts = adminStore.getProducts()
-    setProducts(allProducts)
-    setFilteredProducts(allProducts)
-    
-    const cats = [t.store.all, ...Array.from(new Set(allProducts.map(p => p.category)))]
-    setCategories(cats)
-  }, [t.store.all])
+    ProductsAPI.getAll()
+      .then((allProducts) => {
+        setProducts(allProducts)
+        setLoadState('ready')
+      })
+      .catch((error) => {
+        console.error('Error loading products:', error)
+        setLoadState('error')
+      })
+  }, [])
+
+  useEffect(() => {
+    setCategories([t.store.all, ...Array.from(new Set(products.map(p => p.category)))])
+    setSelectedCategory(t.store.all)
+  }, [products, t.store.all])
 
   useEffect(() => {
     let result = [...products]
@@ -863,7 +874,9 @@ export default function StorePage() {
                 <div className="w-20 h-20 bg-secondary-800 rounded-full flex items-center justify-center mx-auto mb-6">
                   <FaSearch className="text-3xl text-gray-500" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">{t.store.noProducts}</h3>
+                <h3 className="text-xl font-bold text-white mb-2">
+                  {loadState === 'loading' ? t.common.loading : loadState === 'error' ? t.common.error : t.store.noProducts}
+                </h3>
               </motion.div>
             ) : (
               <motion.div
