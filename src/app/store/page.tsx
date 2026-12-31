@@ -193,7 +193,7 @@ const OrderModal = ({
           price: product.price
         }],
         total: product.price,
-        status: 'جديد',
+        status: 'new',
         notes: formData.notes || `الشركة: ${formData.company}`
       })
     }
