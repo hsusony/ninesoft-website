@@ -937,7 +937,7 @@ export default function AgentRequestPage() {
 
                 <div>
                   <label className="block text-gray-400 mb-2">
-                    Please select applicant's country <span className="text-red-500">*</span>
+                    Please select applicant&apos;s country <span className="text-red-500">*</span>
                   </label>
                   <select
                     value={outsideIraqForm.country}
