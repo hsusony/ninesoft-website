@@ -10,10 +10,6 @@ import {
   Product, Order, Customer, Message, AgentRequest, Visit, VisitsStats, SiteSettings
 } from '@/lib/dbApi'
 
-// بيانات تسجيل الدخول
-const ADMIN_USERNAME = 'admin'
-const ADMIN_PASSWORD = 'ninesoft2010'
-
 // Categories & Badges
 const categories = ['أنظمة نقاط البيع', 'إدارة المخزون', 'المحاسبة', 'الأجهزة', 'الباقات']
 const badges = ['', 'الأكثر مبيعاً', 'جديد', 'شائع', 'متميز', 'عرض خاص']
@@ -116,26 +112,43 @@ export default function AdminPage() {
 
   // التحقق من تسجيل الدخول المحفوظ
   useEffect(() => {
-    const savedLogin = localStorage.getItem('adminLoggedIn')
-    if (savedLogin === 'true') {
-      setIsLoggedIn(true)
-    }
+    localStorage.removeItem('adminLoggedIn') // بقايا الطريقة القديمة
+    fetch('/api/auth/session')
+      .then((res) => res.json())
+      .then((data) => setIsLoggedIn(data.authenticated === true))
+      .catch(() => setIsLoggedIn(false))
   }, [])
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-      setIsLoggedIn(true)
-      localStorage.setItem('adminLoggedIn', 'true')
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => null)
+        setError(data?.error || 'تعذر تسجيل الدخول')
+        return
+      }
       setError('')
-    } else {
-      setError('اسم المستخدم أو كلمة المرور غير صحيحة')
+      setPassword('')
+      setIsLoggedIn(true)
+    } catch {
+      setError('تعذر الاتصال بالسيرفر')
     }
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      const res = await fetch('/api/auth/logout', { method: 'POST' })
+      if (!res.ok) throw new Error('Logout failed')
+    } catch {
+      alert('تعذر تسجيل الخروج، حاول مرة أخرى')
+      return
+    }
     setIsLoggedIn(false)
-    localStorage.removeItem('adminLoggedIn')
     setUsername('')
     setPassword('')
   }
